@@ -64,7 +64,7 @@ test("home is a short film page with one hero action", function () {
   assert.match(html, /data-cta-label="pavement_card_ap"/);
   assert.match(html, /data-cta-label="pavement_card_cp"/);
   assert.match(html, /data-cta-label="spec_support"/);
-  assert.match(html, /<span>Mix<\/span><strong>Rock and recycled tire rubber, 50:50 by volume\.<\/strong>/);
+  assert.match(html, /<span>Mix<\/span><strong>Rock and recycled tire rubber\.<\/strong>/);
   assert.match(html, /<span>Aggregate<\/span><strong>Exposed natural aggregate on AP\. Granite on CP\.<\/strong>/);
   assert.match(html, /<span>Install<\/span><strong>Poured in place\.<\/strong>/);
   assert.match(html, /<span>Use<\/span><strong>Pedestrian only\.<\/strong>/);
@@ -102,18 +102,18 @@ test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   assert.match(ap, /Same paths as CP: greenways, trails, park paths, sidewalks, and tree wells/);
   assert.match(ap, /class="spec-strip"/);
   assert.match(ap, /spec-code">AP-150,<\/span> <span class="spec-code">AP-200,<\/span> <span class="spec-code">AP-250<\/span>/);
-  assert.match(ap, /Polyurethane, 11% min\./);
+  assert.match(ap, /<span>Binder<\/span><strong>Moisture-cured polyurethane<\/strong>/);
   assert.match(ap, /<span>Palettes<\/span>/);
   assert.match(cp, /class="spec-strip"/);
   assert.match(cp, /spec-code">CP-150,<\/span> <span class="spec-code">CP-200,<\/span> <span class="spec-code">CP-250<\/span>/);
-  assert.match(cp, /Polyurethane, 11% min\./);
+  assert.match(cp, /<span>Binder<\/span><strong>Moisture-cured polyurethane<\/strong>/);
   assert.match(cp, /Exposed granite/);
   assert.match(cp, /Black with light granite/);
   assert.match(cp, /<span>Use<\/span><strong>Pedestrian only<\/strong>/);
   assert.match(ap, /width="1600" height="898"/);
   assert.match(ap, /AP-150 at 1\.5 in \(38 mm\), AP-200 at 2\.0 in \(51 mm\), AP-250 at 2\.5 in \(64 mm\)/);
   assert.match(ap, /Textured, matte, stone-forward/);
-  assert.match(ap, /Minimum 11 percent by weight/);
+  assert.equal(/11 percent|50:50|10\.34/.test(ap), false);
   assert.match(ap, /Sand Dune, Coastal Granite, Charcoal Earth, Natural Trail/);
   assert.match(ap, /Not for vehicles/);
   assert.match(ap, /botanical gardens, zoo paths, courtyards/);
@@ -134,8 +134,7 @@ test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   assert.equal(cp.includes("public works"), false);
   assert.match(cp, /CP-150 at 1\.5 in \(38 mm\), CP-200 at 2\.0 in \(51 mm\), CP-250 at 2\.5 in \(64 mm\)/);
   assert.match(cp, /Textured, exposed granite aggregate/);
-  assert.match(cp, /about 10\.34 lb of solids per square foot/);
-  assert.match(cp, /11 to 12\.5 percent by weight of total solids/);
+  assert.equal(/11 to 12\.5|10\.34|50:50|11 percent/.test(cp), false);
   assert.match(cp, /suitable for ADA-aligned pedestrian routes when it is installed over a compliant subbase/);
   assert.match(cp, /final accessibility compliance is the project designer's responsibility/);
   assert.match(cp, /mid-install/);
@@ -200,7 +199,7 @@ test("specifiers and materials keep their detailed facts", function () {
     "Working time about 20 minutes at 70°F",
     "recommended maximum cross slope of 2 percent",
     "MS4",
-    "voids the system warranty",
+    "not to alter it",
     SUPPLY
   ].forEach(function (fact) {
     assert.equal(spec.includes(fact), true, fact);
