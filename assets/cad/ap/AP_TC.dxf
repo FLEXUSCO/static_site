@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-195
+19A
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{79E19346-685A-4C76-9A5D-811371446611}
+{DA987722-8A0D-494C-8652-DC6FC9638DE1}
   9
 $VERSIONGUID
   2
-{8A68F082-EEA1-43BC-B89F-5A1E8D07AE88}
+{1EBAB9E2-05FF-4A77-9F05-B4F4BBAAF18A}
   9
 $EXTNAMES
 290
@@ -1359,11 +1359,11 @@ ObjectDBX Classes
   0
 CLASS
   1
-WIPEOUTVARIABLES
+LAYOUT
   2
-AcDbWipeoutVariables
+AcDbLayout
   3
-WipeOut
+ObjectDBX Classes
  90
 0
  91
@@ -1375,11 +1375,11 @@ WipeOut
   0
 CLASS
   1
-LAYOUT
+WIPEOUTVARIABLES
   2
-AcDbLayout
+AcDbWipeoutVariables
   3
-ObjectDBX Classes
+WipeOut
  90
 0
  91
@@ -3697,7 +3697,7 @@ ACAD
   0
 APPID
   5
-192
+197
 330
 3
 100
@@ -3711,7 +3711,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-193
+198
 330
 3
 100
@@ -12411,7 +12411,7 @@ AcDbText
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 1.
   7
@@ -12445,7 +12445,7 @@ AcDbText
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 This detail is provided as a typical installation reference for Flexus™ AP-Series
   7
@@ -12475,11 +12475,11 @@ AcDbText
  10
 0.5694444444444444
  20
-3.9833333333333334
+3.986111111111111
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 (architectural pavement) systems and is not intended to represent final
   7
@@ -12487,7 +12487,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-3.9833333333333334
+3.986111111111111
  31
 0.0
 100
@@ -12509,11 +12509,11 @@ AcDbText
  10
 0.5694444444444444
  20
-3.8833333333333337
+3.888888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 construction design.
   7
@@ -12521,7 +12521,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-3.8833333333333337
+3.888888888888889
  31
 0.0
 100
@@ -12543,11 +12543,11 @@ AcDbText
  10
 0.4166666666666667
  20
-3.750000000000001
+3.7583333333333337
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 2.
   7
@@ -12555,7 +12555,7 @@ FLX-SANS-SB
  11
 0.4166666666666667
  21
-3.750000000000001
+3.7583333333333337
  31
 0.0
 100
@@ -12577,11 +12577,11 @@ AcDbText
  10
 0.5694444444444444
  20
-3.750000000000001
+3.7583333333333337
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 Flexus™ AP-Series is a pedestrian surface material; structural section design,
   7
@@ -12589,7 +12589,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-3.750000000000001
+3.7583333333333337
  31
 0.0
 100
@@ -12611,11 +12611,11 @@ AcDbText
  10
 0.5694444444444444
  20
-3.650000000000001
+3.6611111111111114
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 aggregate layer thicknesses, and drainage configuration shall be determined by
   7
@@ -12623,7 +12623,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-3.650000000000001
+3.6611111111111114
  31
 0.0
 100
@@ -12645,11 +12645,11 @@ AcDbText
  10
 0.5694444444444444
  20
-3.550000000000001
+3.563888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 the Engineer of Record based on site-specific conditions.
   7
@@ -12657,7 +12657,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-3.550000000000001
+3.563888888888889
  31
 0.0
 100
@@ -12679,11 +12679,11 @@ AcDbText
  10
 0.4166666666666667
  20
-3.416666666666668
+3.4333333333333336
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 3.
   7
@@ -12691,7 +12691,7 @@ FLX-SANS-SB
  11
 0.4166666666666667
  21
-3.416666666666668
+3.4333333333333336
  31
 0.0
 100
@@ -12713,11 +12713,11 @@ AcDbText
  10
 0.5694444444444444
  20
-3.416666666666668
+3.4333333333333336
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 Subgrade preparation, proof-rolling, stabilization, and compaction shall be
   7
@@ -12725,7 +12725,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-3.416666666666668
+3.4333333333333336
  31
 0.0
 100
@@ -12747,11 +12747,11 @@ AcDbText
  10
 0.5694444444444444
  20
-3.316666666666668
+3.3361111111111112
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 performed in accordance with the geotechnical report and applicable project
   7
@@ -12759,7 +12759,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-3.316666666666668
+3.3361111111111112
  31
 0.0
 100
@@ -12781,11 +12781,11 @@ AcDbText
  10
 0.5694444444444444
  20
-3.216666666666668
+3.238888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 specifications.
   7
@@ -12793,7 +12793,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-3.216666666666668
+3.238888888888889
  31
 0.0
 100
@@ -12815,11 +12815,11 @@ AcDbText
  10
 0.4166666666666667
  20
-3.083333333333335
+3.1083333333333334
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 4.
   7
@@ -12827,7 +12827,7 @@ FLX-SANS-SB
  11
 0.4166666666666667
  21
-3.083333333333335
+3.1083333333333334
  31
 0.0
 100
@@ -12849,11 +12849,11 @@ AcDbText
  10
 0.5694444444444444
  20
-3.083333333333335
+3.1083333333333334
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 Where filtration fabric is specified by the Engineer of Record, material selection
   7
@@ -12861,7 +12861,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-3.083333333333335
+3.1083333333333334
  31
 0.0
 100
@@ -12883,11 +12883,11 @@ AcDbText
  10
 0.5694444444444444
  20
-2.983333333333335
+3.011111111111111
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 shall be compatible with open-graded aggregate systems and appropriate for
   7
@@ -12895,7 +12895,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-2.983333333333335
+3.011111111111111
  31
 0.0
 100
@@ -12917,11 +12917,11 @@ AcDbText
  10
 0.5694444444444444
  20
-2.883333333333335
+2.913888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 long-term infiltration performance. Fabric runs up the sides of the aggregate
   7
@@ -12929,7 +12929,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-2.883333333333335
+2.913888888888889
  31
 0.0
 100
@@ -12951,11 +12951,11 @@ AcDbText
  10
 0.5694444444444444
  20
-2.7833333333333354
+2.816666666666667
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 section (No. 8 choker and No. 57 base) and terminates at the underside of the
   7
@@ -12963,7 +12963,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-2.7833333333333354
+2.816666666666667
  31
 0.0
 100
@@ -12985,11 +12985,11 @@ AcDbText
  10
 0.5694444444444444
  20
-2.6833333333333353
+2.7194444444444446
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 Flexus™ surface. Do not place fabric between the choker and the surface.
   7
@@ -12997,7 +12997,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-2.6833333333333353
+2.7194444444444446
  31
 0.0
 100
@@ -13019,11 +13019,11 @@ AcDbText
  10
 0.4166666666666667
  20
-2.5500000000000025
+2.588888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 5.
   7
@@ -13031,7 +13031,7 @@ FLX-SANS-SB
  11
 0.4166666666666667
  21
-2.5500000000000025
+2.588888888888889
  31
 0.0
 100
@@ -13053,11 +13053,11 @@ AcDbText
  10
 0.5694444444444444
  20
-2.5500000000000025
+2.588888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 Aggregate gradation types and layer configurations shown are representative
   7
@@ -13065,7 +13065,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-2.5500000000000025
+2.588888888888889
  31
 0.0
 100
@@ -13087,11 +13087,11 @@ AcDbText
  10
 0.5694444444444444
  20
-2.4500000000000024
+2.4916666666666667
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 only; alternate gradations or layer assemblies may be used where approved by
   7
@@ -13099,7 +13099,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-2.4500000000000024
+2.4916666666666667
  31
 0.0
 100
@@ -13121,11 +13121,11 @@ AcDbText
  10
 0.5694444444444444
  20
-2.3500000000000028
+2.3944444444444444
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 the Engineer of Record for pedestrian applications.
   7
@@ -13133,7 +13133,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-2.3500000000000028
+2.3944444444444444
  31
 0.0
 100
@@ -13155,11 +13155,11 @@ AcDbText
  10
 0.4166666666666667
  20
-2.2166666666666694
+2.263888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 6.
   7
@@ -13167,7 +13167,7 @@ FLX-SANS-SB
  11
 0.4166666666666667
  21
-2.2166666666666694
+2.263888888888889
  31
 0.0
 100
@@ -13189,11 +13189,11 @@ AcDbText
  10
 0.5694444444444444
  20
-2.2166666666666694
+2.263888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 This detail does not address construction means, methods, sequencing, or
   7
@@ -13201,7 +13201,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-2.2166666666666694
+2.263888888888889
  31
 0.0
 100
@@ -13223,11 +13223,11 @@ AcDbText
  10
 0.5694444444444444
  20
-2.1166666666666694
+2.1666666666666665
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 temporary works, which remain the responsibility of the installing contractor.
   7
@@ -13235,7 +13235,7 @@ FLX-SANS
  11
 0.5694444444444444
  21
-2.1166666666666694
+2.1666666666666665
  31
 0.0
 100
@@ -13257,11 +13257,11 @@ AcDbText
  10
 0.4166666666666667
  20
-1.9833333333333363
+2.036111111111111
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
 7.
   7
@@ -13269,7 +13269,7 @@ FLX-SANS-SB
  11
 0.4166666666666667
  21
-1.9833333333333363
+2.036111111111111
  31
 0.0
 100
@@ -13291,19 +13291,19 @@ AcDbText
  10
 0.5694444444444444
  20
-1.9833333333333363
+2.036111111111111
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-Surface thickness T is the specified model: AP-150, 1.5 in (38 mm); AP-200, 2.0
+Surface thickness T is the specified model: AP-150, 1.5 in (38 mm); AP-200, 2.0 in
   7
 FLX-SANS
  11
 0.5694444444444444
  21
-1.9833333333333363
+2.036111111111111
  31
 0.0
 100
@@ -13325,19 +13325,19 @@ AcDbText
  10
 0.5694444444444444
  20
-1.8833333333333364
+1.9388888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-in (51 mm); AP-250, 2.5 in (64 mm). Screed to the specified model thickness and
+(51 mm); AP-250, 2.5 in (64 mm). Screed to T plus 1/16 in; no area shall be thinner
   7
 FLX-SANS
  11
 0.5694444444444444
  21
-1.8833333333333364
+1.9388888888888889
  31
 0.0
 100
@@ -13359,19 +13359,19 @@ AcDbText
  10
 0.5694444444444444
  20
-1.7833333333333365
+1.8416666666666666
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-verify thickness against the specified lift as the work proceeds. Surface: Washed
+than T. Verify thickness with a depth probe at about 1 per 200 sq ft, at least 5 per
   7
 FLX-SANS
  11
 0.5694444444444444
  21
-1.7833333333333365
+1.8416666666666666
  31
 0.0
 100
@@ -13393,19 +13393,19 @@ AcDbText
  10
 0.5694444444444444
  20
-1.6833333333333365
+1.7444444444444445
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-specialty aggregate and colored recycled tire rubber granules bonded with a
+day, and at the mockup. Finished surface: within 3/8 in under a 10 ft straightedge.
   7
 FLX-SANS
  11
 0.5694444444444444
  21
-1.6833333333333365
+1.7444444444444445
  31
 0.0
 100
@@ -13427,19 +13427,19 @@ AcDbText
  10
 0.5694444444444444
  20
-1.5833333333333366
+1.6472222222222221
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-single-component moisture-cure polyurethane binder.
+Surface: Washed specialty aggregate and colored recycled tire rubber granules
   7
 FLX-SANS
  11
 0.5694444444444444
  21
-1.5833333333333366
+1.6472222222222221
  31
 0.0
 100
@@ -13459,21 +13459,21 @@ G-ANNO-NOTE
 100
 AcDbText
  10
-3.861111111111111
+0.5694444444444444
  20
-4.083333333333333
+1.5499999999999998
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-8.
+bonded with a single-component moisture-cure polyurethane binder.
   7
-FLX-SANS-SB
+FLX-SANS
  11
-3.861111111111111
+0.5694444444444444
  21
-4.083333333333333
+1.5499999999999998
  31
 0.0
 100
@@ -13493,19 +13493,19 @@ G-ANNO-NOTE
 100
 AcDbText
  10
-4.013888888888889
+3.861111111111111
  20
 4.083333333333333
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-Subgrade shall be stable and well draining, free of organic material and standing
+8.
   7
-FLX-SANS
+FLX-SANS-SB
  11
-4.013888888888889
+3.861111111111111
  21
 4.083333333333333
  31
@@ -13529,19 +13529,19 @@ AcDbText
  10
 4.013888888888889
  20
-3.9833333333333334
+4.083333333333333
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-water, and compacted to a minimum of 95 percent Standard Proctor (ASTM
+Subgrade shall be stable and well draining, free of organic material and standing
   7
 FLX-SANS
  11
 4.013888888888889
  21
-3.9833333333333334
+4.083333333333333
  31
 0.0
 100
@@ -13563,19 +13563,19 @@ AcDbText
  10
 4.013888888888889
  20
-3.8833333333333337
+3.986111111111111
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-D698). Remediate pumping, soft soils, or high moisture content before
+water, and compacted to a minimum of 95 percent Standard Proctor (ASTM
   7
 FLX-SANS
  11
 4.013888888888889
  21
-3.8833333333333337
+3.986111111111111
  31
 0.0
 100
@@ -13597,19 +13597,19 @@ AcDbText
  10
 4.013888888888889
  20
-3.7833333333333337
+3.888888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-installation. Do not install over frozen or saturated subgrade.
+D698), verified by field density testing as specified by the Engineer of Record.
   7
 FLX-SANS
  11
 4.013888888888889
  21
-3.7833333333333337
+3.888888888888889
  31
 0.0
 100
@@ -13629,21 +13629,21 @@ G-ANNO-NOTE
 100
 AcDbText
  10
-3.861111111111111
+4.013888888888889
  20
-3.650000000000001
+3.7916666666666665
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-9.
+Remediate pumping, soft soils, or high moisture content before installation. Do not
   7
-FLX-SANS-SB
+FLX-SANS
  11
-3.861111111111111
+4.013888888888889
  21
-3.650000000000001
+3.7916666666666665
  31
 0.0
 100
@@ -13665,19 +13665,19 @@ AcDbText
  10
 4.013888888888889
  20
-3.650000000000001
+3.6944444444444446
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-Base aggregate shall be clean, washed, angular stone, free of fines and clay,
+install over frozen or saturated subgrade.
   7
 FLX-SANS
  11
 4.013888888888889
  21
-3.650000000000001
+3.6944444444444446
  31
 0.0
 100
@@ -13697,21 +13697,21 @@ G-ANNO-NOTE
 100
 AcDbText
  10
-4.013888888888889
+3.861111111111111
  20
-3.550000000000001
+3.563888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-typically ASTM No. 57 or similar gradation; crusher run or materials containing
+9.
   7
-FLX-SANS
+FLX-SANS-SB
  11
-4.013888888888889
+3.861111111111111
  21
-3.550000000000001
+3.563888888888889
  31
 0.0
 100
@@ -13733,19 +13733,19 @@ AcDbText
  10
 4.013888888888889
  20
-3.450000000000001
+3.563888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-fines are not permitted. Minimum recommended base thickness for pedestrian
+Base aggregate shall be clean, washed, angular stone, free of fines and clay,
   7
 FLX-SANS
  11
 4.013888888888889
  21
-3.450000000000001
+3.563888888888889
  31
 0.0
 100
@@ -13767,19 +13767,19 @@ AcDbText
  10
 4.013888888888889
  20
-3.3500000000000014
+3.466666666666667
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-applications is 4 in to 6 in compacted. Compact base in controlled lifts; lift
+typically ASTM No. 57 or similar gradation; crusher run or materials containing
   7
 FLX-SANS
  11
 4.013888888888889
  21
-3.3500000000000014
+3.466666666666667
  31
 0.0
 100
@@ -13801,19 +13801,19 @@ AcDbText
  10
 4.013888888888889
  20
-3.2500000000000018
+3.369444444444445
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-thickness, compaction equipment, and acceptance testing shall be as specified
+fines are not permitted. Minimum recommended base thickness for pedestrian
   7
 FLX-SANS
  11
 4.013888888888889
  21
-3.2500000000000018
+3.369444444444445
  31
 0.0
 100
@@ -13835,19 +13835,19 @@ AcDbText
  10
 4.013888888888889
  20
-3.1500000000000017
+3.2722222222222226
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-by the Engineer of Record. Base and subgrade shall be dry when the surface is
+applications is 4 in to 6 in compacted. Place base and subbase in 4 to 6 in lifts.
   7
 FLX-SANS
  11
 4.013888888888889
  21
-3.1500000000000017
+3.2722222222222226
  31
 0.0
 100
@@ -13869,19 +13869,19 @@ AcDbText
  10
 4.013888888888889
  20
-3.050000000000002
+3.1750000000000003
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-placed. Optional subbase: ASTM No. 2 stone, 6 in min., where required by the
+Compact each lift with a vibratory plate compactor of at least 13,500 lbf
   7
 FLX-SANS
  11
 4.013888888888889
  21
-3.050000000000002
+3.1750000000000003
  31
 0.0
 100
@@ -13903,19 +13903,19 @@ AcDbText
  10
 4.013888888888889
  20
-2.950000000000002
+3.077777777777778
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-Engineer of Record. Choker course: 1 in nominal ASTM D448 / AASHTO M43 No. 8
+centrifugal force, making at least two passes, until there is no visible movement,
   7
 FLX-SANS
  11
 4.013888888888889
  21
-2.950000000000002
+3.077777777777778
  31
 0.0
 100
@@ -13937,19 +13937,19 @@ AcDbText
  10
 4.013888888888889
  20
-2.8500000000000023
+2.980555555555556
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-clean, washed, angular stone, placed over the compacted No. 57 base and keyed
+without crushing the stone. A vibratory roller is allowed on large areas, or where
   7
 FLX-SANS
  11
 4.013888888888889
  21
-2.8500000000000023
+2.980555555555556
  31
 0.0
 100
@@ -13971,19 +13971,19 @@ AcDbText
  10
 4.013888888888889
  20
-2.750000000000002
+2.8833333333333337
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-into it. Install sequence: place and compact No. 57 base, place No. 8 choker and
+required by the Engineer of Record. Relative density testing per ASTM
   7
 FLX-SANS
  11
 4.013888888888889
  21
-2.750000000000002
+2.8833333333333337
  31
 0.0
 100
@@ -14005,19 +14005,19 @@ AcDbText
  10
 4.013888888888889
  20
-2.6500000000000026
+2.7861111111111114
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-key into base, then place surface.
+D4253/D4254 is optional, where required by the Engineer of Record. Base and
   7
 FLX-SANS
  11
 4.013888888888889
  21
-2.6500000000000026
+2.7861111111111114
  31
 0.0
 100
@@ -14037,21 +14037,21 @@ G-ANNO-NOTE
 100
 AcDbText
  10
-3.861111111111111
+4.013888888888889
  20
-2.5166666666666693
+2.688888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-10.
+subgrade shall be dry when the surface is placed. Optional subbase: ASTM No. 2
   7
-FLX-SANS-SB
+FLX-SANS
  11
-3.861111111111111
+4.013888888888889
  21
-2.5166666666666693
+2.688888888888889
  31
 0.0
 100
@@ -14073,19 +14073,19 @@ AcDbText
  10
 4.013888888888889
  20
-2.5166666666666693
+2.591666666666667
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-Butt joint to concrete walk or slab: place the surface flush with the finished
+stone, 6 in min., where required by the Engineer of Record. Choker course: 1 in
   7
 FLX-SANS
  11
 4.013888888888889
  21
-2.5166666666666693
+2.591666666666667
  31
 0.0
 100
@@ -14107,19 +14107,19 @@ AcDbText
  10
 4.013888888888889
  20
-2.4166666666666696
+2.494444444444445
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-concrete at the joint. The concrete edge shall be clean, sound, dry, and free of
+nominal ASTM D448 / AASHTO M43 No. 8 clean, washed, angular stone, placed
   7
 FLX-SANS
  11
 4.013888888888889
  21
-2.4166666666666696
+2.494444444444445
  31
 0.0
 100
@@ -14141,19 +14141,19 @@ AcDbText
  10
 4.013888888888889
  20
-2.3166666666666695
+2.3972222222222226
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-loose material before placement. Concrete thickness, base, reinforcement, and
+over the compacted No. 57 base and keyed into it; the compacted choker shall be
   7
 FLX-SANS
  11
 4.013888888888889
  21
-2.3166666666666695
+2.3972222222222226
  31
 0.0
 100
@@ -14175,19 +14175,19 @@ AcDbText
  10
 4.013888888888889
  20
-2.21666666666667
+2.3000000000000003
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-joints by others. Priming or bonding at the concrete face is not documented by
+within 3/8 in under a 10 ft straightedge. Install sequence: place and compact No.
   7
 FLX-SANS
  11
 4.013888888888889
  21
-2.21666666666667
+2.3000000000000003
  31
 0.0
 100
@@ -14209,19 +14209,19 @@ AcDbText
  10
 4.013888888888889
  20
-2.11666666666667
+2.202777777777778
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-Flexus and shall be as specified by the Engineer of Record. TYPICAL detail.
+57 base, place No. 8 choker and key into base, then place surface.
   7
 FLX-SANS
  11
 4.013888888888889
  21
-2.11666666666667
+2.202777777777778
  31
 0.0
 100
@@ -14243,19 +14243,19 @@ AcDbText
  10
 3.861111111111111
  20
-1.9833333333333367
+2.0722222222222224
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-11.
+10.
   7
 FLX-SANS-SB
  11
 3.861111111111111
  21
-1.9833333333333367
+2.0722222222222224
  31
 0.0
 100
@@ -14277,19 +14277,19 @@ AcDbText
  10
 4.013888888888889
  20
-1.9833333333333367
+2.0722222222222224
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-Recommended surface slope is 1 to 2 percent for positive drainage where
+Butt joint to concrete walk or slab: place the surface flush with the finished
   7
 FLX-SANS
  11
 4.013888888888889
  21
-1.9833333333333367
+2.0722222222222224
  31
 0.0
 100
@@ -14311,19 +14311,19 @@ AcDbText
  10
 4.013888888888889
  20
-1.8833333333333369
+1.9750000000000003
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-required. Where part of an accessible route, design running and cross slopes to
+concrete at the joint. The concrete edge shall be clean, sound, dry, and free of
   7
 FLX-SANS
  11
 4.013888888888889
  21
-1.8833333333333369
+1.9750000000000003
  31
 0.0
 100
@@ -14345,19 +14345,19 @@ AcDbText
  10
 4.013888888888889
  20
-1.783333333333337
+1.877777777777778
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-comply with the 2010 ADA Standards (cross slope 2% max). Final accessibility
+loose material before placement. Concrete thickness, base, reinforcement, and
   7
 FLX-SANS
  11
 4.013888888888889
  21
-1.783333333333337
+1.877777777777778
  31
 0.0
 100
@@ -14379,19 +14379,19 @@ AcDbText
  10
 4.013888888888889
  20
-1.683333333333337
+1.780555555555556
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-compliance is the responsibility of the project designer.
+joints by others. Priming or bonding at the concrete face is not documented by
   7
 FLX-SANS
  11
 4.013888888888889
  21
-1.683333333333337
+1.780555555555556
  31
 0.0
 100
@@ -14411,21 +14411,21 @@ G-ANNO-NOTE
 100
 AcDbText
  10
-7.305555555555555
+4.013888888888889
  20
-4.083333333333333
+1.6833333333333336
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-12.
+Flexus and shall be as specified by the Engineer of Record. TYPICAL detail.
   7
-FLX-SANS-SB
+FLX-SANS
  11
-7.305555555555555
+4.013888888888889
  21
-4.083333333333333
+1.6833333333333336
  31
 0.0
 100
@@ -14445,21 +14445,21 @@ G-ANNO-NOTE
 100
 AcDbText
  10
-7.458333333333333
+3.861111111111111
  20
-4.083333333333333
+1.552777777777778
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-Specify under CSI MasterFormat Section 32 12 43, Porous Flexible Paving; a
+11.
   7
-FLX-SANS
+FLX-SANS-SB
  11
-7.458333333333333
+3.861111111111111
  21
-4.083333333333333
+1.552777777777778
  31
 0.0
 100
@@ -14479,21 +14479,21 @@ G-ANNO-NOTE
 100
 AcDbText
  10
-7.458333333333333
+4.013888888888889
  20
-3.9833333333333334
+1.552777777777778
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-three-part section is available from Flexus on request. Install per the Flexus™
+Recommended surface slope is 1 to 2 percent for positive drainage where
   7
 FLX-SANS
  11
-7.458333333333333
+4.013888888888889
  21
-3.9833333333333334
+1.552777777777778
  31
 0.0
 100
@@ -14515,19 +14515,19 @@ AcDbText
  10
 7.458333333333333
  20
-3.8833333333333337
+4.083333333333333
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-AP-Series Installation Guide, including environmental conditions, mix ratios,
+required. Where part of an accessible route, design running and cross slopes to
   7
 FLX-SANS
  11
 7.458333333333333
  21
-3.8833333333333337
+4.083333333333333
  31
 0.0
 100
@@ -14549,19 +14549,19 @@ AcDbText
  10
 7.458333333333333
  20
-3.7833333333333337
+3.986111111111111
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-working time, and cure. Editable CAD (DXF) files of these details are available
+comply with the 2010 ADA Standards (cross slope 2% max). Final accessibility
   7
 FLX-SANS
  11
 7.458333333333333
  21
-3.7833333333333337
+3.986111111111111
  31
 0.0
 100
@@ -14583,19 +14583,19 @@ AcDbText
  10
 7.458333333333333
  20
-3.683333333333334
+3.888888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-from Flexus.
+compliance is the responsibility of the project designer.
   7
 FLX-SANS
  11
 7.458333333333333
  21
-3.683333333333334
+3.888888888888889
  31
 0.0
 100
@@ -14617,19 +14617,19 @@ AcDbText
  10
 7.305555555555555
  20
-3.5500000000000007
+3.7583333333333337
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-13.
+12.
   7
 FLX-SANS-SB
  11
 7.305555555555555
  21
-3.5500000000000007
+3.7583333333333337
  31
 0.0
 100
@@ -14651,19 +14651,19 @@ AcDbText
  10
 7.458333333333333
  20
-3.5500000000000007
+3.7583333333333337
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-Flexus™ AP-Series is not designed for vehicular traffic, emergency vehicle
+Specify under CSI MasterFormat Section 32 12 43, Porous Flexible Paving; a
   7
 FLX-SANS
  11
 7.458333333333333
  21
-3.5500000000000007
+3.7583333333333337
  31
 0.0
 100
@@ -14685,19 +14685,19 @@ AcDbText
  10
 7.458333333333333
  20
-3.450000000000001
+3.6611111111111114
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-loading, or structural pavement applications unless specifically engineered. Not
+three-part section is available from Flexus on request. Install per the Flexus™
   7
 FLX-SANS
  11
 7.458333333333333
  21
-3.450000000000001
+3.6611111111111114
  31
 0.0
 100
@@ -14719,19 +14719,19 @@ AcDbText
  10
 7.458333333333333
  20
-3.350000000000001
+3.563888888888889
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-to scale; do not scale drawing. Dimensions are in inches. Companion details:
+AP-Series Installation Guide, including environmental conditions, mix ratios,
   7
 FLX-SANS
  11
 7.458333333333333
  21
-3.350000000000001
+3.563888888888889
  31
 0.0
 100
@@ -14753,19 +14753,19 @@ AcDbText
  10
 7.458333333333333
  20
-3.2500000000000013
+3.466666666666667
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-AP_STD, AP_AG, AP_AGB, AP_TC, AP_TA, AP_CH, AP_TS, AP_UD, AP_CJ,
+working time, and cure. Editable CAD (DXF) files of these details are available from
   7
 FLX-SANS
  11
 7.458333333333333
  21
-3.2500000000000013
+3.466666666666667
  31
 0.0
 100
@@ -14787,19 +14787,189 @@ AcDbText
  10
 7.458333333333333
  20
-3.1500000000000012
+3.369444444444445
  30
 0.0
  40
-0.06099999999999999
+0.06
   1
-AP_BW.
+Flexus.
   7
 FLX-SANS
  11
 7.458333333333333
  21
-3.1500000000000012
+3.369444444444445
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+16A
+330
+A2
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-NOTE
+100
+AcDbText
+ 10
+7.305555555555555
+ 20
+3.238888888888889
+ 30
+0.0
+ 40
+0.06
+  1
+13.
+  7
+FLX-SANS-SB
+ 11
+7.305555555555555
+ 21
+3.238888888888889
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+16B
+330
+A2
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-NOTE
+100
+AcDbText
+ 10
+7.458333333333333
+ 20
+3.238888888888889
+ 30
+0.0
+ 40
+0.06
+  1
+Flexus™ AP-Series is not designed for vehicular traffic, emergency vehicle loading,
+  7
+FLX-SANS
+ 11
+7.458333333333333
+ 21
+3.238888888888889
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+16C
+330
+A2
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-NOTE
+100
+AcDbText
+ 10
+7.458333333333333
+ 20
+3.141666666666667
+ 30
+0.0
+ 40
+0.06
+  1
+or structural pavement applications unless specifically engineered. Not to scale;
+  7
+FLX-SANS
+ 11
+7.458333333333333
+ 21
+3.141666666666667
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+16D
+330
+A2
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-NOTE
+100
+AcDbText
+ 10
+7.458333333333333
+ 20
+3.0444444444444447
+ 30
+0.0
+ 40
+0.06
+  1
+do not scale drawing. Dimensions are in inches. Companion details: AP_STD,
+  7
+FLX-SANS
+ 11
+7.458333333333333
+ 21
+3.0444444444444447
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+16E
+330
+A2
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-NOTE
+100
+AcDbText
+ 10
+7.458333333333333
+ 20
+2.9472222222222224
+ 30
+0.0
+ 40
+0.06
+  1
+AP_AG, AP_AGB, AP_TC, AP_TA, AP_CH, AP_TS, AP_UD, AP_CJ, AP_BW.
+  7
+FLX-SANS
+ 11
+7.458333333333333
+ 21
+2.9472222222222224
  31
 0.0
 100
@@ -14807,7 +14977,7 @@ AcDbText
   0
 LINE
   5
-16A
+16F
 330
 A2
 100
@@ -14835,7 +15005,7 @@ AcDbLine
   0
 LINE
   5
-16B
+170
 330
 A2
 100
@@ -14863,7 +15033,7 @@ AcDbLine
   0
 LINE
   5
-16C
+171
 330
 A2
 100
@@ -14891,7 +15061,7 @@ AcDbLine
   0
 LINE
   5
-16D
+172
 330
 A2
 100
@@ -14919,7 +15089,7 @@ AcDbLine
   0
 LINE
   5
-16E
+173
 330
 A2
 100
@@ -14947,7 +15117,7 @@ AcDbLine
   0
 TEXT
   5
-16F
+174
 330
 A2
 100
@@ -14981,7 +15151,7 @@ AcDbText
   0
 TEXT
   5
-170
+175
 330
 A2
 100
@@ -15015,7 +15185,7 @@ AcDbText
   0
 TEXT
   5
-171
+176
 330
 A2
 100
@@ -15049,7 +15219,7 @@ AcDbText
   0
 TEXT
   5
-172
+177
 330
 A2
 100
@@ -15083,7 +15253,7 @@ AcDbText
   0
 TEXT
   5
-173
+178
 330
 A2
 100
@@ -15117,7 +15287,7 @@ AcDbText
   0
 TEXT
   5
-174
+179
 330
 A2
 100
@@ -15153,7 +15323,7 @@ AcDbText
   0
 TEXT
   5
-175
+17A
 330
 A2
 100
@@ -15189,7 +15359,7 @@ AcDbText
   0
 TEXT
   5
-176
+17B
 330
 A2
 100
@@ -15225,7 +15395,7 @@ AcDbText
   0
 TEXT
   5
-177
+17C
 330
 A2
 100
@@ -15261,7 +15431,7 @@ AcDbText
   0
 TEXT
   5
-178
+17D
 330
 A2
 100
@@ -15297,7 +15467,7 @@ AcDbText
   0
 TEXT
   5
-179
+17E
 330
 A2
 100
@@ -15331,7 +15501,7 @@ AcDbText
   0
 TEXT
   5
-17A
+17F
 330
 A2
 100
@@ -15365,7 +15535,7 @@ AcDbText
   0
 TEXT
   5
-17B
+180
 330
 A2
 100
@@ -15399,7 +15569,7 @@ AcDbText
   0
 TEXT
   5
-17C
+181
 330
 A2
 100
@@ -15433,7 +15603,7 @@ AcDbText
   0
 TEXT
   5
-17D
+182
 330
 A2
 100
@@ -15467,7 +15637,7 @@ AcDbText
   0
 LINE
   5
-17E
+183
 330
 A2
 100
@@ -15495,7 +15665,7 @@ AcDbLine
   0
 LINE
   5
-17F
+184
 330
 A2
 100
@@ -15523,7 +15693,7 @@ AcDbLine
   0
 LINE
   5
-180
+185
 330
 A2
 100
@@ -15551,7 +15721,7 @@ AcDbLine
   0
 LINE
   5
-181
+186
 330
 A2
 100
@@ -15579,7 +15749,7 @@ AcDbLine
   0
 TEXT
   5
-182
+187
 330
 A2
 100
@@ -15615,7 +15785,7 @@ AcDbText
   0
 TEXT
   5
-183
+188
 330
 A2
 100
@@ -15649,7 +15819,7 @@ AcDbText
   0
 TEXT
   5
-184
+189
 330
 A2
 100
@@ -15683,7 +15853,7 @@ AcDbText
   0
 LINE
   5
-185
+18A
 330
 A2
 100
@@ -15711,7 +15881,7 @@ AcDbLine
   0
 LINE
   5
-186
+18B
 330
 A2
 100
@@ -15739,7 +15909,7 @@ AcDbLine
   0
 LINE
   5
-187
+18C
 330
 A2
 100
@@ -15767,7 +15937,7 @@ AcDbLine
   0
 TEXT
   5
-188
+18D
 330
 A2
 100
@@ -15801,7 +15971,7 @@ AcDbText
   0
 TEXT
   5
-189
+18E
 330
 A2
 100
@@ -15835,7 +16005,7 @@ AcDbText
   0
 TEXT
   5
-18A
+18F
 330
 A2
 100
@@ -15869,7 +16039,7 @@ AcDbText
   0
 TEXT
   5
-18B
+190
 330
 A2
 100
@@ -15903,7 +16073,7 @@ AcDbText
   0
 TEXT
   5
-18C
+191
 330
 A2
 100
@@ -15937,7 +16107,7 @@ AcDbText
   0
 TEXT
   5
-18D
+192
 330
 A2
 100
@@ -15971,7 +16141,7 @@ AcDbText
   0
 TEXT
   5
-18E
+193
 330
 A2
 100
@@ -16005,7 +16175,7 @@ AcDbText
   0
 TEXT
   5
-18F
+194
 330
 A2
 100
@@ -16039,7 +16209,7 @@ AcDbText
   0
 TEXT
   5
-190
+195
 330
 A2
 100
@@ -16073,7 +16243,7 @@ AcDbText
   0
 TEXT
   5
-191
+196
 330
 A2
 100
@@ -17079,7 +17249,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-194
+199
   0
 DICTIONARYVAR
   5
@@ -17091,7 +17261,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-07T17:38:33.109452+00:00
+1.4.5 @ 2026-12-07T18:27:12.472398+00:00
   0
 VISUALSTYLE
   5
@@ -23815,7 +23985,7 @@ DictionaryVariables
   0
 DICTIONARYVAR
   5
-194
+199
 330
 2D
 100
@@ -23823,7 +23993,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-07T17:38:33.120589+00:00
+1.4.5 @ 2026-12-07T18:27:12.483306+00:00
   0
 ENDSEC
   0
