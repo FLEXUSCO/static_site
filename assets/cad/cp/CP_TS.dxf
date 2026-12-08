@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-1FE
+1FB
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{761F5656-CBCE-4DEC-B8A8-20CD51416862}
+{6C8AB84D-2FB3-457B-9957-A80C6E80470C}
   9
 $VERSIONGUID
   2
-{6582033C-59E6-4868-AC0D-3CB8320F6E3B}
+{7C2D84C4-D6B6-4178-A371-983A7DCA924A}
   9
 $EXTNAMES
 290
@@ -3665,7 +3665,7 @@ ACAD
   0
 APPID
   5
-1FB
+1F8
 330
 3
 100
@@ -3679,7 +3679,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-1FC
+1F9
 330
 3
 100
@@ -13261,7 +13261,7 @@ EARTH
  71
 0
  91
-4
+3
  92
 3
  72
@@ -13297,10 +13297,6 @@ EARTH
  93
 4
  10
-1.7601663523706899
- 20
--11.183908045977011
- 10
 8.469718705100576
  20
 -11.183908045977011
@@ -13312,32 +13308,10 @@ EARTH
 1.7601663523706899
  20
 -9.597701149425289
- 97
-0
- 92
-3
- 72
-0
- 73
-1
- 93
-4
  10
-5.459770114942529
+1.7601663523706899
  20
--7.988505747126437
- 10
-10.635903825431035
- 20
--7.988505747126437
- 10
-10.635903825431035
- 20
--5.919540229885058
- 10
-5.459770114942529
- 20
--5.919540229885058
+-11.183908045977011
  97
 0
  92
@@ -19275,19 +19249,19 @@ G-ANNO-TEXT
 100
 AcDbMText
  10
-5.574712643678161
+5.114942528735632
  20
--5.977011494252874
+-9.655172413793105
  30
 0.0
  40
 0.28965517241379307
  41
-5.520961296695401
+7.054379938936782
  71
-1
+2
   1
-ROOT ZONE:\PEXCAVATION AND\PBASE PER EOR AND\PARBORIST
+LIMIT OF EXCAVATION\PAND BASE IN ROOT ZONE\PPER EOR AND ARBORIST
   7
 FLX-SANS-M
   0
@@ -19309,13 +19283,13 @@ AcDbPolyline
  70
 0
  10
-7.298850574712644
+1.7371778466235632
  20
--5.896551724137932
+-10.419540229885058
  10
-7.298850574712644
+-0.632183908045977
  20
--4.7586206896551735
+-10.419540229885058
   0
 HATCH
   5
@@ -19357,9 +19331,9 @@ SOLID
  72
 2
  10
-7.298850574712644
+-0.632183908045977
  20
--4.7586206896551735
+-10.419540229885058
  40
 0.08620689655172414
  50
@@ -19377,123 +19351,9 @@ SOLID
  98
 0
   0
-MTEXT
+LWPOLYLINE
   5
 1BF
-330
-17
-100
-AcDbEntity
-  8
-G-ANNO-TEXT
-100
-AcDbMText
- 10
-5.114942528735632
- 20
--9.655172413793105
- 30
-0.0
- 40
-0.28965517241379307
- 41
-7.054379938936782
- 71
-2
-  1
-LIMIT OF EXCAVATION\PAND BASE IN ROOT ZONE\PPER EOR AND ARBORIST
-  7
-FLX-SANS-M
-  0
-LWPOLYLINE
-  5
-1C0
-330
-17
-100
-AcDbEntity
-  8
-G-ANNO-TEXT
-370
-15
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-1.7371778466235632
- 20
--10.419540229885058
- 10
--0.632183908045977
- 20
--10.419540229885058
-  0
-HATCH
-  5
-1C1
-330
-17
-100
-AcDbEntity
-  8
-G-ANNO-TEXT
- 62
-7
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-1
- 93
-1
- 72
-2
- 10
--0.632183908045977
- 20
--10.419540229885058
- 40
-0.08620689655172414
- 50
-0
- 51
-360
- 73
-1
- 97
-0
- 75
-0
- 76
-1
- 98
-0
-  0
-LWPOLYLINE
-  5
-1C2
 330
 17
 100
@@ -19519,7 +19379,7 @@ AcDbPolyline
   0
 HATCH
   5
-1C3
+1C0
 330
 17
 100
@@ -19787,7 +19647,7 @@ AcDbViewport
   0
 LWPOLYLINE
   5
-1C4
+1C1
 330
 A2
 100
@@ -19823,7 +19683,7 @@ AcDbPolyline
   0
 CIRCLE
   5
-1C5
+1C2
 330
 A2
 100
@@ -19847,7 +19707,7 @@ AcDbCircle
   0
 LINE
   5
-1C6
+1C3
 330
 A2
 100
@@ -19875,7 +19735,7 @@ AcDbLine
   0
 TEXT
   5
-1C7
+1C4
 330
 A2
 100
@@ -19913,7 +19773,7 @@ AcDbText
   0
 TEXT
   5
-1C8
+1C5
 330
 A2
 100
@@ -19949,7 +19809,7 @@ AcDbText
   0
 TEXT
   5
-1C9
+1C6
 330
 A2
 100
@@ -19983,7 +19843,7 @@ AcDbText
   0
 LINE
   5
-1CA
+1C7
 330
 A2
 100
@@ -20011,7 +19871,7 @@ AcDbLine
   0
 TEXT
   5
-1CB
+1C8
 330
 A2
 100
@@ -20045,7 +19905,7 @@ AcDbText
   0
 LINE
   5
-1CC
+1C9
 330
 A2
 100
@@ -20073,7 +19933,7 @@ AcDbLine
   0
 TEXT
   5
-1CD
+1CA
 330
 A2
 100
@@ -20107,7 +19967,7 @@ AcDbText
   0
 TEXT
   5
-1CE
+1CB
 330
 A2
 100
@@ -20143,7 +20003,7 @@ AcDbText
   0
 TEXT
   5
-1CF
+1CC
 330
 A2
 100
@@ -20177,7 +20037,7 @@ AcDbText
   0
 LINE
   5
-1D0
+1CD
 330
 A2
 100
@@ -20205,7 +20065,7 @@ AcDbLine
   0
 TEXT
   5
-1D1
+1CE
 330
 A2
 100
@@ -20239,7 +20099,7 @@ AcDbText
   0
 TEXT
   5
-1D2
+1CF
 330
 A2
 100
@@ -20273,7 +20133,7 @@ AcDbText
   0
 MTEXT
   5
-1D3
+1D0
 330
 A2
 100
@@ -20297,17 +20157,17 @@ AcDbMText
  71
 1
   3
-\pxi-3,l3;\pxi-3,l3;D1. Tree surround: the Flexus surface extends to the trunk as the tree surround, leaving a growth gap at the trunk as specified by the Engineer of Record and the project arborist. Excavation, base depth, compaction, and root prote
+\pxi-3,l3;\pxi-3,l3;D1. Tree surround: the Flexus surface extends to the trunk as the tree surround, leaving a growth gap at the trunk as specified by the Engineer of Record and the project arborist. Excavation, base depth (base in the root zone redu
   3
-ction within the critical root zone shall be as directed by the Engineer of Record and the project arborist, and the base in the root zone is reduced or as directed by the EOR and arborist; layer thicknesses shown may be modified only by the EOR. Exp
+ced or as directed), compaction, and root protection within the critical root zone shall be as directed by the EOR and arborist; layer thicknesses shown may be modified only by the EOR. Exposed, unsupported edges are not permitted (install guide 6A a
   1
-osed, unsupported edges are not permitted (install guide 6A and 6B). TYPICAL detail.
+nd 6B). TYPICAL detail.
   7
 FLX-SANS
   0
 MTEXT
   5
-1D4
+1D1
 330
 A2
 100
@@ -20337,7 +20197,7 @@ FLX-SANS
   0
 LINE
   5
-1D5
+1D2
 330
 A2
 100
@@ -20365,91 +20225,91 @@ AcDbLine
   0
 LINE
   5
+1D3
+330
+A2
+100
+AcDbEntity
+ 67
+1
+  8
+G-TTLB
+370
+30
+100
+AcDbLine
+ 10
+2.388888888888889
+ 20
+0.25
+ 30
+0.0
+ 11
+2.388888888888889
+ 21
+1.5
+ 31
+0.0
+  0
+LINE
+  5
+1D4
+330
+A2
+100
+AcDbEntity
+ 67
+1
+  8
+G-TTLB
+370
+30
+100
+AcDbLine
+ 10
+4.25
+ 20
+0.25
+ 30
+0.0
+ 11
+4.25
+ 21
+1.5
+ 31
+0.0
+  0
+LINE
+  5
+1D5
+330
+A2
+100
+AcDbEntity
+ 67
+1
+  8
+G-TTLB
+370
+30
+100
+AcDbLine
+ 10
+6.722222222222222
+ 20
+0.25
+ 30
+0.0
+ 11
+6.722222222222222
+ 21
+1.5
+ 31
+0.0
+  0
+LINE
+  5
 1D6
-330
-A2
-100
-AcDbEntity
- 67
-1
-  8
-G-TTLB
-370
-30
-100
-AcDbLine
- 10
-2.388888888888889
- 20
-0.25
- 30
-0.0
- 11
-2.388888888888889
- 21
-1.5
- 31
-0.0
-  0
-LINE
-  5
-1D7
-330
-A2
-100
-AcDbEntity
- 67
-1
-  8
-G-TTLB
-370
-30
-100
-AcDbLine
- 10
-4.25
- 20
-0.25
- 30
-0.0
- 11
-4.25
- 21
-1.5
- 31
-0.0
-  0
-LINE
-  5
-1D8
-330
-A2
-100
-AcDbEntity
- 67
-1
-  8
-G-TTLB
-370
-30
-100
-AcDbLine
- 10
-6.722222222222222
- 20
-0.25
- 30
-0.0
- 11
-6.722222222222222
- 21
-1.5
- 31
-0.0
-  0
-LINE
-  5
-1D9
 330
 A2
 100
@@ -20477,7 +20337,7 @@ AcDbLine
   0
 TEXT
   5
-1DA
+1D7
 330
 A2
 100
@@ -20511,7 +20371,7 @@ AcDbText
   0
 MTEXT
   5
-1DB
+1D8
 330
 A2
 100
@@ -20541,7 +20401,7 @@ FLX-SANS
   0
 TEXT
   5
-1DC
+1D9
 330
 A2
 100
@@ -20575,7 +20435,7 @@ AcDbText
   0
 MTEXT
   5
-1DD
+1DA
 330
 A2
 100
@@ -20605,7 +20465,7 @@ FLX-SANS
   0
 MTEXT
   5
-1DE
+1DB
 330
 A2
 100
@@ -20635,7 +20495,7 @@ FLX-SANS
   0
 TEXT
   5
-1DF
+1DC
 330
 A2
 100
@@ -20671,7 +20531,7 @@ AcDbText
   0
 MTEXT
   5
-1E0
+1DD
 330
 A2
 100
@@ -20701,7 +20561,7 @@ FLX-SANS
   0
 TEXT
   5
-1E1
+1DE
 330
 A2
 100
@@ -20735,7 +20595,7 @@ AcDbText
   0
 TEXT
   5
-1E2
+1DF
 330
 A2
 100
@@ -20769,7 +20629,7 @@ AcDbText
   0
 TEXT
   5
-1E3
+1E0
 330
 A2
 100
@@ -20803,7 +20663,7 @@ AcDbText
   0
 MTEXT
   5
-1E4
+1E1
 330
 A2
 100
@@ -20833,7 +20693,7 @@ FLX-SANS-SB
   0
 MTEXT
   5
-1E5
+1E2
 330
 A2
 100
@@ -20863,7 +20723,7 @@ FLX-SANS
   0
 TEXT
   5
-1E6
+1E3
 330
 A2
 100
@@ -20897,7 +20757,7 @@ AcDbText
   0
 LINE
   5
-1E7
+1E4
 330
 A2
 100
@@ -20925,7 +20785,7 @@ AcDbLine
   0
 TEXT
   5
-1E8
+1E5
 330
 A2
 100
@@ -20961,7 +20821,7 @@ AcDbText
   0
 TEXT
   5
-1E9
+1E6
 330
 A2
 100
@@ -20997,7 +20857,7 @@ AcDbText
   0
 MTEXT
   5
-1EA
+1E7
 330
 A2
 100
@@ -21027,7 +20887,7 @@ FLX-SANS
   0
 LINE
   5
-1EB
+1E8
 330
 A2
 100
@@ -21055,6 +20915,90 @@ AcDbLine
   0
 LINE
   5
+1E9
+330
+A2
+100
+AcDbEntity
+ 67
+1
+  8
+G-TTLB
+370
+18
+100
+AcDbLine
+ 10
+6.972222222222222
+ 20
+1.3055555555555556
+ 30
+0.0
+ 11
+6.972222222222222
+ 21
+0.25
+ 31
+0.0
+  0
+LINE
+  5
+1EA
+330
+A2
+100
+AcDbEntity
+ 67
+1
+  8
+G-TTLB
+370
+18
+100
+AcDbLine
+ 10
+7.666666666666667
+ 20
+1.3055555555555556
+ 30
+0.0
+ 11
+7.666666666666667
+ 21
+0.25
+ 31
+0.0
+  0
+LINE
+  5
+1EB
+330
+A2
+100
+AcDbEntity
+ 67
+1
+  8
+G-TTLB
+370
+18
+100
+AcDbLine
+ 10
+8.944444444444445
+ 20
+1.0833333333333333
+ 30
+0.0
+ 11
+10.75
+ 21
+1.0833333333333333
+ 31
+0.0
+  0
+LINE
+  5
 1EC
 330
 A2
@@ -21069,105 +21013,21 @@ G-TTLB
 100
 AcDbLine
  10
-6.972222222222222
+8.944444444444445
  20
-1.3055555555555556
+0.6666666666666666
  30
 0.0
  11
-6.972222222222222
+10.75
  21
-0.25
+0.6666666666666666
  31
 0.0
   0
 LINE
   5
 1ED
-330
-A2
-100
-AcDbEntity
- 67
-1
-  8
-G-TTLB
-370
-18
-100
-AcDbLine
- 10
-7.666666666666667
- 20
-1.3055555555555556
- 30
-0.0
- 11
-7.666666666666667
- 21
-0.25
- 31
-0.0
-  0
-LINE
-  5
-1EE
-330
-A2
-100
-AcDbEntity
- 67
-1
-  8
-G-TTLB
-370
-18
-100
-AcDbLine
- 10
-8.944444444444445
- 20
-1.0833333333333333
- 30
-0.0
- 11
-10.75
- 21
-1.0833333333333333
- 31
-0.0
-  0
-LINE
-  5
-1EF
-330
-A2
-100
-AcDbEntity
- 67
-1
-  8
-G-TTLB
-370
-18
-100
-AcDbLine
- 10
-8.944444444444445
- 20
-0.6666666666666666
- 30
-0.0
- 11
-10.75
- 21
-0.6666666666666666
- 31
-0.0
-  0
-LINE
-  5
-1F0
 330
 A2
 100
@@ -21195,7 +21055,7 @@ AcDbLine
   0
 TEXT
   5
-1F1
+1EE
 330
 A2
 100
@@ -21229,7 +21089,7 @@ AcDbText
   0
 TEXT
   5
-1F2
+1EF
 330
 A2
 100
@@ -21263,7 +21123,7 @@ AcDbText
   0
 TEXT
   5
-1F3
+1F0
 330
 A2
 100
@@ -21297,7 +21157,7 @@ AcDbText
   0
 TEXT
   5
-1F4
+1F1
 330
 A2
 100
@@ -21331,7 +21191,7 @@ AcDbText
   0
 TEXT
   5
-1F5
+1F2
 330
 A2
 100
@@ -21365,7 +21225,7 @@ AcDbText
   0
 TEXT
   5
-1F6
+1F3
 330
 A2
 100
@@ -21399,7 +21259,7 @@ AcDbText
   0
 TEXT
   5
-1F7
+1F4
 330
 A2
 100
@@ -21433,7 +21293,7 @@ AcDbText
   0
 TEXT
   5
-1F8
+1F5
 330
 A2
 100
@@ -21467,7 +21327,7 @@ AcDbText
   0
 TEXT
   5
-1F9
+1F6
 330
 A2
 100
@@ -21501,7 +21361,7 @@ AcDbText
   0
 TEXT
   5
-1FA
+1F7
 330
 A2
 100
@@ -22499,7 +22359,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-1FD
+1FA
   0
 DICTIONARYVAR
   5
@@ -29193,7 +29053,7 @@ A6
   0
 DICTIONARYVAR
   5
-1FD
+1FA
 330
 2D
 100
