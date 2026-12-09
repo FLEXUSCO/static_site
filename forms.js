@@ -73,7 +73,7 @@
 
   function collectFormData(form){
     const data = new FormData(form);
-    // Ensure form-name is present — required for Netlify AJAX submissions
+    // Ensure form-name is present, required for Netlify AJAX submissions
     const formName = form.getAttribute('name') || data.get('form-name');
     if (formName && !data.get('form-name')) data.set('form-name', formName);
     return new URLSearchParams(data).toString();
@@ -144,7 +144,7 @@
         try{
           await submitNetlify(form);
           closeParentModal(form);
-          // Redirect to thank-you page — Netlify doesn't do this automatically for AJAX
+          // Redirect to thank-you page, Netlify doesn't do this automatically for AJAX
           window.location.href = '/thanks?from=' + encodeURIComponent(formName);
         }catch(err){
           showToast({
