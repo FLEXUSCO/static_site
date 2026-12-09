@@ -88,7 +88,8 @@ test("home is a short film page with one hero action", function () {
   assert.match(html, /CP-200\. The familiar look of asphalt\./);
   assert.match(html, /Pedestrian only/);
   assert.match(html, /href="\/materials"/);
-  assert.match(html, /Category 2 hurricane/);
+  assert.match(html, /The trail was well received by the public who commented on how it was better on their joints, but still able to support pedestrian and wheelchair access/);
+  assert.equal(/spring of 2026/i.test(html), false);
   assert.equal(/also held up well/.test(visible(html)), false);
   const hero = html.slice(html.indexOf('<section class="hero film">'), html.indexOf("</section>"));
   assert.equal((hero.match(/<a\b/g) || []).length, 1);

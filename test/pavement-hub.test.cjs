@@ -164,7 +164,8 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.equal(html.includes("See AP pavement"), true);
   assert.match(text, /Four natural stone palettes/);
   assert.match(text, /both are used on the same paths/);
-  assert.match(text, /It has held up well to a Category 2 hurricane and two small flood events since being installed in the spring of 2026/);
+  assert.match(text, /The trail was well received by the public who commented on how it was better on their joints, but still able to support pedestrian and wheelchair access/);
+  assert.equal(/spring of 2026/i.test(text), false);
   assert.equal(/also held up well/.test(text), false);
   assert.match(html, /mary-esther\/hero-54-1920\.webp/);
   assert.match(html, /hero-54-phone-900\.webp/);
