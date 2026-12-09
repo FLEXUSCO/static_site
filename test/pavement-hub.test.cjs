@@ -122,7 +122,7 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.equal((text.match(/Not sure which\?/g) || []).length, 0);
   assert.equal((text.match(/Budgeting a project\?/g) || []).length, 0);
   assert.match(html, /<details id="compare">/);
-  assert.match(html, /<span>Mix<\/span><strong>Rock and recycled tire rubber, 50:50 by volume\.<\/strong>/);
+  assert.match(html, /<span>Mix<\/span><strong>Rock and recycled tire rubber\.<\/strong>/);
   assert.match(html, /<span>Install<\/span><strong>Poured in place\.<\/strong>/);
   assert.match(html, /<span>Lifts<\/span><strong>Lifts of 1\.5, 2\.0, and 2\.5 inches\.<\/strong>/);
   assert.match(html, /<span>Use<\/span><strong>Pedestrian only\.<\/strong>/);
@@ -134,7 +134,7 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.equal(html.includes("bid the full installed job"), false);
   assert.equal(html.includes("specialty aggregate"), false);
   assert.match(text, /Supply only, with install guidance for your contractor, or supplied and installed by Flexus\./);
-  assert.match(text, /Exposed natural aggregate, 50:50 by volume with recycled tire rubber/);
+  assert.match(text, /Exposed natural aggregate with recycled tire rubber/);
   assert.equal(/The rows below are from the AP and CP pages/.test(text), false);
   assert.match(text, /Black matrix with light granite/);
   assert.match(text, /Emerald Coast Drone Pros/);
@@ -164,7 +164,8 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.equal(html.includes("See AP pavement"), true);
   assert.match(text, /Four natural stone palettes/);
   assert.match(text, /both are used on the same paths/);
-  assert.match(text, /It has held up well to a Category 2 hurricane and two small flood events since being installed in the spring of 2026/);
+  assert.match(text, /The trail was well received by the public who commented on how it was better on their joints, but still able to support pedestrian and wheelchair access/);
+  assert.equal(/spring of 2026/i.test(text), false);
   assert.equal(/also held up well/.test(text), false);
   assert.match(html, /mary-esther\/hero-54-1920\.webp/);
   assert.match(html, /hero-54-phone-900\.webp/);
@@ -175,8 +176,8 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.equal(html.includes("Photo needed"), false);
   assert.equal(html.includes("placeholder"), false);
   assert.equal(html.includes("/materials/colored-rubber-granules"), false);
-  assert.match(text, /Rock and recycled tire rubber, 50:50 by volume/);
-  assert.match(text, /minimum 11 percent by weight/);
+  assert.match(text, /Rock and recycled tire rubber/);
+  assert.equal(/50:50|11 percent/.test(text), false);
   assert.match(text, /1\.5, 2\.0, and 2\.5 inches/);
   assert.match(text, /Pedestrian only/);
 });
