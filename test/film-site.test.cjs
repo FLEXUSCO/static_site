@@ -119,7 +119,8 @@ test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   assert.match(ap, /botanical gardens, zoo paths, courtyards/);
   assert.match(ap, /maximum cross slope of 2 percent/);
   assert.match(ap, /about 9,000 sf/);
-  assert.match(ap, /ap_install_guide\.pdf/);
+  assert.equal(/install_guide\.pdf|ADA/.test(ap), false);
+  assert.match(ap, /Install guide provided to the installing contractor\./);
   assert.match(ap, /ap-200-install-800\.webp/);
   assert.match(ap, /src="\/assets\/ap-swatch-sand-dune-800\.webp"/);
   assert.match(ap, /ap-swatch-sand-dune\.jpg 1080w/);
@@ -135,7 +136,8 @@ test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   assert.match(cp, /CP-150 at 1\.5 in \(38 mm\), CP-200 at 2\.0 in \(51 mm\), CP-250 at 2\.5 in \(64 mm\)/);
   assert.match(cp, /Textured, exposed granite aggregate/);
   assert.equal(/11 to 12\.5|10\.34|50:50|11 percent/.test(cp), false);
-  assert.match(cp, /suitable for ADA-aligned pedestrian routes when it is installed over a compliant subbase/);
+  assert.equal(/ADA/.test(cp), false);
+  assert.match(cp, /final accessibility compliance is the project designer's responsibility/);
   assert.match(cp, /final accessibility compliance is the project designer's responsibility/);
   assert.match(cp, /mid-install/);
   assert.match(cp, /cp-200-athens-800\.webp/);
@@ -208,8 +210,10 @@ test("specifiers and materials keep their detailed facts", function () {
   assert.match(spec, /<summary>Flexus pavement is an exterior walking surface\.<\/summary>/);
   assert.match(spec, /CSI Division 32, Exterior Improvements\./);
   assert.equal((spec.match(/<summary>Supply only, with install guidance for your contractor, or supplied and installed by Flexus\.<\/summary>/g) || []).length, 2);
-  assert.match(spec, /href="\/assets\/pdfs\/ap\/ap_install_guide\.pdf">AP installation guide<\/a>/);
-  assert.match(spec, /href="\/assets\/pdfs\/cp\/cp_install_guide\.pdf">CP installation guide<\/a>/);
+  assert.equal(/install_guide\.pdf|assets\/cad\/|ADA/.test(spec), false);
+  assert.match(spec, /Install guide provided to the installing contractor\./);
+  assert.match(spec, /href="\/assets\/pdfs\/ap\/Flexus_Test_Data_Sheet\.pdf">AP test data sheet<\/a>/);
+  assert.match(spec, /<form name="cad-request" method="POST" data-netlify="true"/);
   [
     "50 lb bags",
     "Black, Forest Green, Green, Teal Green, Espresso, Brown, Cedar, Gold, and Red",

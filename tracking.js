@@ -18,7 +18,7 @@
     to: /^[A-Za-z][A-Za-z0-9_-]{0,40}$/,
     blend: /^(CE275|SD255|NT265|CG218)$/,
     pack: /^(Full|AP|CP)$/,
-    from: /^contact$/,
+    from: /^(contact|cad-request)$/,
     utm_source: TOKEN,
     utm_medium: TOKEN,
     utm_campaign: TOKEN,
@@ -132,10 +132,9 @@
   };
   var DOCS = {
     flexus_ap_product_overview: ["ap_product_overview", "AP"],
-    ap_install_guide: ["ap_install_guide", "AP"],
+    Flexus_Test_Data_Sheet: ["ap_test_data_sheet", "AP"],
     "ap-details": ["ap_details", "AP"],
     flexus_cp_product_overview: ["cp_product_overview", "CP"],
-    cp_install_guide: ["cp_install_guide", "CP"],
     "cp-details": ["cp_details", "CP"]
   };
   var REQUIRED = {
@@ -165,8 +164,8 @@
     },
     material: { rubber_mulch: true, colored_granules: true, rubber_buffings: true },
     document: {
-      ap_product_overview: true, ap_install_guide: true, ap_details: true,
-      cp_product_overview: true, cp_install_guide: true, cp_details: true
+      ap_product_overview: true, ap_test_data_sheet: true, ap_details: true,
+      cp_product_overview: true, cp_details: true
     },
     series: { AP: true, CP: true },
     form_id: { contact: true },
