@@ -1,15 +1,42 @@
 (function (root) {
   var PER_SF = {
-    AP: { "1.5": 9.1375, "2": 11.6, "2.5": 14.0625 },
-    CP: { "1.5": 6.5275, "2": 8.12, "2.5": 9.7125 }
+    AP: {
+      "1.5": { low: 8, high: 10.75 },
+      "2": { low: 9.75, high: 13.25 },
+      "2.5": { low: 11.5, high: 15.5 }
+    },
+    CP: {
+      "1.5": { low: 6.25, high: 8.25 },
+      "2": { low: 7.5, high: 10 },
+      "2.5": { low: 8.5, high: 11.75 }
+    }
   };
 
+  function bandFor(series, lift) {
+    return PER_SF[series] && PER_SF[series][String(lift)];
+  }
+
+  function formatRate(rate) {
+    return "$" + Number(rate).toFixed(2);
+  }
+
+  function formatDollars(rate, area) {
+    var cents = Math.round(Number(rate) * 100) * area;
+    var dollars = Math.round(cents / 100);
+    return "$" + dollars.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  }
+
+  function perSf(series, lift) {
+    var band = bandFor(series, lift);
+    if (!band) return "";
+    return formatRate(band.low) + " to " + formatRate(band.high) + " per SF";
+  }
+
   function total(series, lift, sf) {
-    var rate = PER_SF[series] && PER_SF[series][String(lift)];
+    var band = bandFor(series, lift);
     var area = Number(sf);
-    if (!rate || !(area > 0)) return "";
-    var dollars = Math.round(rate * area);
-    return "$" + dollars.toLocaleString("en-US");
+    if (!band || !(area > 0)) return "";
+    return formatDollars(band.low, area) + " to " + formatDollars(band.high, area);
   }
 
   root.FlexusBudget = { total: total };
@@ -96,8 +123,9 @@
     paintTotal(amount);
     if (recap) {
       var code = LIFT_CODE[String(liftValue)];
-      recap.textContent = amount && seriesValue && code
-        ? seriesValue + "-" + code + " \u00b7 " + formatSf(sf) + " SF"
+      var rates = perSf(seriesValue, liftValue);
+      recap.textContent = amount && seriesValue && code && rates
+        ? seriesValue + "-" + code + " \u00b7 " + formatSf(sf) + " SF \u00b7 " + rates
         : "";
     }
     if (quote) quote.setAttribute("href", quoteHref(seriesValue, liftValue, sf));

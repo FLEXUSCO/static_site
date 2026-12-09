@@ -43,18 +43,22 @@ function cardBlock(source, label, occurrence) {
   return source.slice(start, end + 4);
 }
 
-test("budget total is one combined dollar amount", function () {
+test("budget total is a low to high dollar range", function () {
   const context = {};
   vm.runInNewContext(fs.readFileSync(path.join(root, "budget.js"), "utf8"), context);
   const total = context.FlexusBudget.total;
-  assert.equal(total("CP", "2", 1000), "$8,120");
-  assert.equal(total("CP", "1.5", 1000), "$6,528");
-  assert.equal(total("CP", "2.5", 1000), "$9,713");
-  assert.equal(total("AP", "2", 1000), "$11,600");
-  assert.equal(total("AP", "1.5", 1000), "$9,138");
-  assert.equal(total("AP", "2.5", 1000), "$14,063");
-  assert.equal(total("AP", "2", 4500), "$52,200");
+  assert.equal(Object.keys(context.FlexusBudget).join(","), "total");
+  assert.equal(total("AP", "1.5", 1000), "$8,000 to $10,750");
+  assert.equal(total("AP", "2", 1000), "$9,750 to $13,250");
+  assert.equal(total("AP", "2.5", 1000), "$11,500 to $15,500");
+  assert.equal(total("CP", "1.5", 1000), "$6,250 to $8,250");
+  assert.equal(total("CP", "2", 1000), "$7,500 to $10,000");
+  assert.equal(total("CP", "2.5", 1000), "$8,500 to $11,750");
+  assert.equal(total("CP", "2.5", 2000), "$17,000 to $23,500");
+  assert.equal(total("AP", "2", 4500), "$43,875 to $59,625");
+  assert.equal(total("AP", "2", 1), "$10 to $13");
   assert.equal(total("CP", "2", 0), "");
+  assert.equal(total("AP", "3", 1000), "");
   assert.equal(html.includes("data-flexus-form=\"budget"), false);
   assert.equal(html.includes("googletagmanager"), false);
 });
@@ -108,16 +112,17 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.equal(html.includes("\u2013"), false);
   assert.equal(html.includes("&mdash;"), false);
   assert.equal(html.includes("&ndash;"), false);
-  assert.equal((html.match(/\$/g) || []).length, 1);
-  assert.equal(html.includes("$11,600"), true);
+  assert.equal((html.match(/\$/g) || []).length, 4);
+  assert.equal(html.includes("$9,750 to $13,250"), true);
   assert.match(text, /Pick AP or CP, a lift of 1\.5, 2\.0 or 2\.5 inches, and your square footage\./);
+  assert.match(text, /You get a planning budget range for material and install\./);
   assert.match(text, /Subbase, freight and site work are not included\./);
-  assert.match(text, /Budget only\./);
-  assert.equal((text.match(/\bprices?\b/gi) || []).length, 0);
+  assert.match(text, /Planning range only\. Your final price depends on site conditions, freight and quantity, and comes with your quote\./);
+  assert.equal((text.match(/\bprices?\b/gi) || []).length, 1);
   assert.match(text, /CP costs less than AP/);
   assert.match(text, /Asphalt look, lower cost/);
   assert.equal((text.match(/\bcosts?\b/gi) || []).length, 4);
-  assert.equal((text.match(/\bpricing\b/gi) || []).length, 2);
+  assert.equal((text.match(/\bpricing\b/gi) || []).length, 3);
   assert.match(text, /Request project pricing/);
   assert.equal((text.match(/Not sure which\?/g) || []).length, 0);
   assert.equal((text.match(/Budgeting a project\?/g) || []).length, 0);
@@ -140,13 +145,13 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.match(text, /Emerald Coast Drone Pros/);
   assert.equal(/calculator/i.test(html), false);
   assert.match(html, /id="budget-estimate"/);
-  assert.match(html, /Get a quote for your project/);
+  assert.match(html, /Get exact pricing for your project/);
   assert.match(html, /No commitment/);
   assert.match(html, /name="budget-series" value="AP" checked/);
   assert.match(html, /name="budget-lift" value="2" checked/);
   assert.match(html, /id="budget-sf"[^>]*value="1,000"/);
-  assert.match(html, /id="budget-total"[^>]*>\$11,600</);
-  assert.match(html, /AP-200 · 1,000 SF/);
+  assert.match(html, /id="budget-total"[^>]*>\$9,750 to \$13,250</);
+  assert.match(html, /AP-200 · 1,000 SF · \$9\.75 to \$13\.25 per SF/);
   assert.match(html, /id="budget-quote" href="\/contact\?topic=spec-support&amp;series=AP&amp;lift=2&amp;sf=1000"/);
   assert.match(html, /class="config-card"/);
   assert.match(html, /class="config-segment"/);
@@ -154,8 +159,9 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.match(html, /<h2 id="budget-heading">Permeable pavement cost estimator<\/h2>/);
   assert.match(html, /data-cta-label="budget_quote"/);
   assert.equal(track.intentForLabel("budget_quote"), "spec_support");
-  assert.equal((html.match(/\$/g) || []).length, 1);
-  assert.equal(html.includes("$11,600"), true);
+  assert.equal((html.match(/\$/g) || []).length, 4);
+  assert.equal(html.includes("$9,750 to $13,250"), true);
+  assert.equal(html.includes("$11,600"), false);
   assert.equal(/ipema/i.test(html), false);
   assert.equal(/manufactur/i.test(html), false);
   assert.equal(/\bproduces?\b/i.test(text), false);
