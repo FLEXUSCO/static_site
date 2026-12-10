@@ -1497,6 +1497,7 @@ main.film .quote figcaption {
   color: var(--text);
 }
 .film-story .film-spec-link { margin: 4px 0 0; font-size: 15px; }
+.film-story .spec-strip { padding: 8px 0 28px; }
 .film-materials { padding: 28px 0 24px; }
 .film-materials p { margin: 0; max-width: 42ch; color: var(--muted); font-size: 18px; line-height: 1.5; }
 .film-materials a { color: var(--text); text-decoration: underline; text-underline-offset: 0.18em; }

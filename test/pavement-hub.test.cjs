@@ -133,7 +133,11 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.match(html, /<span>Use<\/span><strong>Pedestrian only\.<\/strong>/);
   assert.match(html, /class="system-link-row"/);
   assert.match(html, /class="system-supply"/);
-  assert.equal(/20 years/i.test(text), false);
+  assert.match(text, /What buyers ask/);
+  assert.match(text, /Expected service life of about 20 years/);
+  assert.match(text, /Minimal maintenance/);
+  assert.match(text, /Limited warranty\. Terms are provided with the quote/);
+  assert.match(text, /ADA compliant/);
   assert.equal(/unstable or saturated/i.test(text), false);
   assert.equal(html.includes("Which series"), false);
   assert.equal(html.includes("bid the full installed job"), false);
@@ -170,7 +174,7 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.equal(html.includes("See AP pavement"), true);
   assert.match(text, /Four natural stone palettes/);
   assert.match(text, /both are used on the same paths/);
-  assert.match(text, /The trail was well received by the public who commented on how it was better on their joints, but still able to support pedestrian and wheelchair access/);
+  assert.equal(/Shawn Lindsey/.test(text), false);
   assert.equal(/spring of 2026/i.test(text), false);
   assert.equal(/also held up well/.test(text), false);
   assert.match(html, /mary-esther\/hero-54-1920\.webp/);

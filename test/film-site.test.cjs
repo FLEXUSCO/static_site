@@ -74,14 +74,16 @@ test("home is a short film page with one hero action", function () {
   assert.match(css, /h1, h2, h3 \{ text-wrap: balance; \}/);
   assert.match(css, /p \{ text-wrap: pretty; \}/);
   assert.match(html, /Porous rubber pavement for parks, trails and greenways/);
-  assert.match(html, /Two looks/);
+  assert.match(html, /built for people on foot/);
+  assert.equal(html.includes("It is for people on foot, not for vehicles."), false);
+  assert.equal(html.includes("Two looks"), false);
+  assert.equal(html.includes("costs less than AP"), false);
   assert.equal(html.includes("Built for cities"), false);
   assert.equal(html.includes("public works"), false);
-  assert.match(html, /costs less than AP/);
   assert.equal(html.includes("$"), false);
-  assert.match(html, /Rubber mulch and granules/);
-  assert.match(html, /tree wells/);
-  assert.match(html, /super sacks/);
+  assert.match(html, /See materials/);
+  assert.equal(html.includes("super sacks"), false);
+  assert.equal(html.includes("tree wells"), false);
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.match(html, /href="\/projects\/mary-esther-azalea-trail"/);
   assert.match(html, /Flexus Materials Ltd Co in Atlanta sells AP and CP systems/);
@@ -101,7 +103,8 @@ test("home is a short film page with one hero action", function () {
 test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   const ap = read("pavement-ap.html");
   const cp = read("pavement-cp.html");
-  assert.match(ap, /Same paths as CP: greenways, trails, park paths, sidewalks, and tree wells/);
+  assert.equal(ap.includes("Same paths as CP: greenways, trails, park paths, sidewalks, and tree wells"), false);
+  assert.match(ap, /natural stone look/);
   assert.match(ap, /class="spec-strip"/);
   assert.match(ap, /spec-code">AP-150,<\/span> <span class="spec-code">AP-200,<\/span> <span class="spec-code">AP-250<\/span>/);
   assert.match(ap, /<span>Binder<\/span><strong>Moisture-cured polyurethane<\/strong>/);
@@ -133,7 +136,8 @@ test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   ["ap-swatch-sand-dune-800.webp", "ap-swatch-coastal-granite-800.webp", "ap-swatch-charcoal-earth-800.webp", "ap-swatch-natural-trail-800.webp"].forEach(function (file) {
     assert.equal(fs.existsSync(path.join(root, "assets", file)), true, file);
   });
-  assert.match(cp, /Same paths as AP: greenways, trails, park paths, sidewalks, and tree wells/);
+  assert.equal(cp.includes("Same paths as AP: greenways, trails, park paths, sidewalks, and tree wells"), false);
+  assert.equal((visible(cp).match(/costs less than AP/g) || []).length, 1);
   assert.equal(cp.includes("public works"), false);
   assert.match(cp, /CP-150 at 1\.5 in \(38 mm\), CP-200 at 2\.0 in \(51 mm\), CP-250 at 2\.5 in \(64 mm\)/);
   assert.match(cp, /Textured, exposed granite aggregate/);
