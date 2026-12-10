@@ -34,8 +34,9 @@ test("sitewide copy keeps the supply line and documented aggregate wording", fun
     assert.equal(html.includes("&mdash;"), false, name);
     assert.equal(html.includes("&ndash;"), false, name);
     if (name === "pavement-systems.html") {
-      assert.equal((html.match(/\$/g) || []).length, 1, name);
-      assert.equal(html.includes("$11,600"), true, name);
+      assert.equal((html.match(/\$/g) || []).length, 4, name);
+      assert.equal(html.includes("$9,750 to $13,250"), true, name);
+      assert.equal(html.includes("$9.75 to $13.25 per SF"), true, name);
     } else {
       assert.equal(html.includes("$"), false, name);
     }
