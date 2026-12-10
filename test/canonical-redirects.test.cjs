@@ -89,6 +89,7 @@ test("sitemap dates are the publish date and the canonical urls stay", function 
     "<loc>https://www.flexusco.com/pavement-systems</loc>",
     "<loc>https://www.flexusco.com/pavement-systems/ap</loc>",
     "<loc>https://www.flexusco.com/pavement-systems/cp</loc>",
+    "<loc>https://www.flexusco.com/flexible-porous-pavement</loc>",
     "<loc>https://www.flexusco.com/specifiers</loc>",
     "<loc>https://www.flexusco.com/projects</loc>",
     "<loc>https://www.flexusco.com/projects/mary-esther-azalea-trail</loc>",
@@ -98,6 +99,6 @@ test("sitemap dates are the publish date and the canonical urls stay", function 
     "<loc>https://www.flexusco.com/contact</loc>",
     "<loc>https://www.flexusco.com/privacy</loc>"
   ]);
-  assert.equal((xml.match(/<lastmod>2026-11-12<\/lastmod>/g) || []).length, 12);
+  assert.equal((xml.match(/<lastmod>2026-11-12<\/lastmod>/g) || []).length, 13);
   assert.equal(xml.includes("2026-11-02"), false);
 });

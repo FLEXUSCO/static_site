@@ -64,6 +64,7 @@
 /about.html                 /about                            301!
 /contact.html               /contact                          301!
 /privacy.html               /privacy                          301!
+/flexible-porous-pavement.html    /flexible-porous-pavement    301!
 
 # Pretty URLs for the current pages.
 /thanks                     /thanks.html                    200
@@ -79,3 +80,4 @@
 /about                      /about.html                     200
 /contact                    /contact.html                   200
 /privacy                    /privacy.html                   200
+/flexible-porous-pavement         /flexible-porous-pavement.html  200
