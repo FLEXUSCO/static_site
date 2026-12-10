@@ -1475,6 +1475,7 @@ main.film .quote figcaption {
   min-height: 70dvh;
 }
 .hero.film.pos-mid .hero-bg img { object-position: center center; }
+.hero.film.pos-path .hero-bg img { object-position: 28% 58%; }
 .film-intro { padding: 56px 0 8px; }
 .film-intro .h1 { margin: 0; max-width: 12ch; font-size: clamp(40px, 5vw, 72px); font-weight: 400; letter-spacing: -1.4px; line-height: 0.98; }
 .film-facts.wide ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
