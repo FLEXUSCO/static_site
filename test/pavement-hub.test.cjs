@@ -137,7 +137,8 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.match(text, /Expected service life of about 20 years/);
   assert.match(text, /Minimal maintenance/);
   assert.match(text, /Limited warranty\. Terms are provided with the quote/);
-  assert.match(text, /ADA compliant/);
+  assert.match(text, /Designed for accessible pedestrian routes/);
+  assert.equal(/ADA/.test(text), false);
   assert.equal(/unstable or saturated/i.test(text), false);
   assert.equal(html.includes("Which series"), false);
   assert.equal(html.includes("bid the full installed job"), false);
