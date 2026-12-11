@@ -127,7 +127,7 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.equal((text.match(/Not sure which\?/g) || []).length, 0);
   assert.equal((text.match(/Budgeting a project\?/g) || []).length, 0);
   assert.match(html, /<details id="compare">/);
-  assert.match(html, /<span>Mix<\/span><strong>Rock and recycled tire rubber\.<\/strong>/);
+  assert.match(html, /<span>Materials<\/span><strong>Rock and recycled tire rubber\.<\/strong>/);
   assert.match(html, /<span>Install<\/span><strong>Poured in place\.<\/strong>/);
   assert.match(html, /<span>Lifts<\/span><strong>Lifts of 1\.5, 2\.0, and 2\.5 inches\.<\/strong>/);
   assert.match(html, /<span>Use<\/span><strong>Pedestrian only\.<\/strong>/);
@@ -174,7 +174,10 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.equal(html.includes("FFlexus"), false);
   assert.equal(html.includes("See AP pavement"), true);
   assert.match(text, /Four natural stone palettes/);
-  assert.match(text, /both are used on the same paths/);
+  assert.match(text, /Both series are poured in place, in the same lifts, for the same paths/);
+  assert.equal(/share the mix/.test(text), false);
+  assert.equal(/kiln-dried/.test(text), false);
+  assert.equal(/D448/.test(text), false);
   assert.equal(/Shawn Lindsey/.test(text), false);
   assert.equal(/spring of 2026/i.test(text), false);
   assert.equal(/also held up well/.test(text), false);

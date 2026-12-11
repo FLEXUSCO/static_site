@@ -65,7 +65,7 @@ test("home is a short film page with one hero action", function () {
   assert.match(html, /data-cta-label="pavement_card_ap"/);
   assert.match(html, /data-cta-label="pavement_card_cp"/);
   assert.match(html, /data-cta-label="spec_support"/);
-  assert.match(html, /<span>Mix<\/span><strong>Rock and recycled tire rubber\.<\/strong>/);
+  assert.match(html, /<span>Materials<\/span><strong>Rock and recycled tire rubber\.<\/strong>/);
   assert.match(html, /<span>Aggregate<\/span><strong>Exposed natural aggregate on AP\. Granite on CP\.<\/strong>/);
   assert.match(html, /<span>Install<\/span><strong>Poured in place\.<\/strong>/);
   assert.match(html, /<span>Use<\/span><strong>Pedestrian only\.<\/strong>/);
@@ -119,7 +119,7 @@ test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   assert.match(ap, /AP-150 at 1\.5 in \(38 mm\), AP-200 at 2\.0 in \(51 mm\), AP-250 at 2\.5 in \(64 mm\)/);
   assert.match(ap, /Textured, matte, stone-forward/);
   assert.equal(/11 percent|50:50|10\.34/.test(ap), false);
-  assert.match(ap, /Sand Dune, Coastal Granite, Charcoal Earth, Natural Trail/);
+  assert.match(ap, /Sand Dune, Coastal Stone, Charcoal Earth, Natural Trail/);
   assert.match(ap, /Not for vehicles/);
   assert.match(ap, /botanical gardens, zoo paths, courtyards/);
   assert.match(ap, /maximum cross slope of 2 percent/);
@@ -197,22 +197,25 @@ test("specifiers and materials keep their detailed facts", function () {
   const materials = read("materials.html");
   [
     "CSI Division 32",
-    "ASTM D698",
-    "95 percent Standard Proctor",
     "ASTM No. 57",
     "ASTM No. 2",
+    "ASTM D448 size No. 89",
+    "moisture-cured polyurethane binder",
     "50°F and rising",
     "not more than 104°F",
-    "Initial set 4 to 8 hours",
-    "Working time about 20 minutes at 70°F",
     "recommended maximum cross slope of 2 percent",
+    "Greater than 200 in/hr",
     "MS4",
-    "not to alter it",
     SUPPLY
   ].forEach(function (fact) {
     assert.equal(spec.includes(fact), true, fact);
   });
-  assert.match(spec, /<summary>Weather and cure, from the guides\.<\/summary>/);
+  assert.equal(spec.includes("13,500"), false);
+  assert.equal(spec.includes("screeded"), false);
+  assert.equal(spec.includes("Working time"), false);
+  assert.equal(spec.includes("45°"), false);
+  assert.equal(spec.includes("mix design"), false);
+  assert.match(spec, /<summary>Temperature\.<\/summary>/);
   assert.match(spec, /<summary>Flexus pavement is an exterior walking surface\.<\/summary>/);
   assert.match(spec, /CSI Division 32, Exterior Improvements\./);
   assert.equal((spec.match(/<summary>Supply only, with install guidance for your contractor, or supplied and installed by Flexus\.<\/summary>/g) || []).length, 2);
