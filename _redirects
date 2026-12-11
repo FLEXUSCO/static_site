@@ -1,4 +1,5 @@
 # Old URLs. First match wins. Query strings are kept when the target has none.
+/assets/pdfs/ap/Flexus_Test_Data_Sheet.pdf   /pavement-systems/ap   301
 # Paths that must set topic or to are rewritten to the legacy-redirect function
 # with no query of their own, so the incoming query is forwarded and then merged.
 /ap                         /pavement-systems/ap            301

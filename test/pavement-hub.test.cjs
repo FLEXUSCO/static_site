@@ -122,8 +122,10 @@ test("pavement hub keeps the phrases, canonical, and breadcrumb, with no prices 
   assert.match(text, /CP costs less than AP/);
   assert.match(text, /Asphalt look, lower cost/);
   assert.equal((text.match(/\bcosts?\b/gi) || []).length, 4);
-  assert.equal((text.match(/\bpricing\b/gi) || []).length, 3);
-  assert.match(text, /Request project pricing/);
+  assert.equal((text.match(/\bpricing\b/gi) || []).length, 1);
+  assert.match(text, /Get exact pricing for your project/);
+  assert.match(text, /Specification support/);
+  assert.equal(text.includes("Request project pricing"), false);
   assert.equal((text.match(/Not sure which\?/g) || []).length, 0);
   assert.equal((text.match(/Budgeting a project\?/g) || []).length, 0);
   assert.match(html, /<details id="compare">/);

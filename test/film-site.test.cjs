@@ -82,7 +82,7 @@ test("home is a short film page with one hero action", function () {
   assert.equal(html.includes("public works"), false);
   assert.equal(html.includes("$"), false);
   assert.match(html, /See materials/);
-  assert.equal(html.includes("super sacks"), false);
+  assert.match(html, /Rubber mulch, colored granules and buffings ship in 50 lb bags and super sacks across Georgia and the Southeast\. <a href="\/materials">See materials<\/a>\./);
   assert.equal(html.includes("tree wells"), false);
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.match(html, /href="\/projects\/mary-esther-azalea-trail"/);
@@ -123,7 +123,7 @@ test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   assert.match(ap, /Not for vehicles/);
   assert.match(ap, /botanical gardens, zoo paths, courtyards/);
   assert.match(ap, /maximum cross slope of 2 percent/);
-  assert.match(ap, /about 9,000 sf/);
+  assert.match(ap, /about 9,000 square feet/);
   assert.equal(/install_guide\.pdf|ADA/.test(ap), false);
   assert.match(ap, /Install guide provided to the installing contractor\./);
   assert.match(ap, /ap-200-install-800\.webp/);

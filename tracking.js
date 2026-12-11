@@ -163,7 +163,7 @@
     },
     material: { rubber_mulch: true, colored_granules: true, rubber_buffings: true },
     document: {
-      ap_product_overview: true, ap_details: true,
+      ap_product_overview: true, ap_details: true, cad_detail: true,
       cp_product_overview: true, cp_details: true
     },
     series: { AP: true, CP: true },
@@ -230,10 +230,15 @@
   function pdfEvent(href) {
     var path = String(href || "").split("?")[0].split("#")[0];
     var file = path.split("/").pop() || "";
-    if (file.slice(-4).toLowerCase() !== ".pdf") return null;
-    var row = DOCS[file.slice(0, -4)];
-    if (!row) return null;
-    return sanitize("file_download", { document: row[0], series: row[1] });
+    var lower = file.toLowerCase();
+    var ext = lower.slice(-4);
+    if (ext !== ".pdf" && ext !== ".dxf") return null;
+    var stem = file.slice(0, -4);
+    var row = DOCS[stem];
+    if (row) return sanitize("file_download", { document: row[0], series: row[1] });
+    if (ext !== ".dxf") return null;
+    var series = stem.toUpperCase().indexOf("CP") === 0 ? "CP" : "AP";
+    return sanitize("file_download", { document: "cad_detail", series: series });
   }
 
   function materialEvent(input, trusted) {

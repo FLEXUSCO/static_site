@@ -6277,7 +6277,7 @@ AcDbMText
   3
 \pxi-3,l3;\pxi-3,l3;10. Recommended surface slope is 1 to 2 percent for positive drainage where required. Where part of an accessible route, design running and cross slopes for an accessible pedestrian route (cross slope 2% max). Final accessibili
   3
-ty compliance is the responsibility of the project designer.\P\P\pxi-3,l3;11. Specify under CSI MasterFormat Section 32 12 43, Porous Flexible Paving; a three-part section is provided by Flexus through specification support. Install per the Flexus™ A
+ty compliance is the responsibility of the project designer.\P\P\pxi-3,l3;11. Specify porous flexible paving; a three-part section is provided by Flexus through specification support. Install per the Flexus™ A
   3
 P-Series Installation Guide, including environmental conditions. Editable CAD (DXF) files of these details are available from Flexus.\P\P\pxi-3,l3;12. Flexus™ AP-Series is not designed for vehicular traffic, emergency 
   1
@@ -7867,7 +7867,7 @@ AcDbText
  40
 0.06999999999999999
   1
-CSI 32 12 43
+SPEC SECTION
   7
 FLX-SANS-M
  11
