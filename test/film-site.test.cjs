@@ -219,7 +219,10 @@ test("specifiers and materials keep their detailed facts", function () {
   assert.match(spec, /<summary>Flexus pavement is an exterior walking surface\.<\/summary>/);
   assert.match(spec, /CSI Division 32, Exterior Improvements\./);
   assert.equal((spec.match(/<summary>Supply only, with install guidance for your contractor, or supplied and installed by Flexus\.<\/summary>/g) || []).length, 2);
-  assert.equal(/install_guide\.pdf|assets\/cad\/|ADA/.test(spec), false);
+  assert.equal(/install_guide\.pdf/.test(spec), false);
+  assert.equal(/ADA/.test(spec), false);
+  assert.match(spec, /\/assets\/cad\/ap\/AP_STD\.dxf/);
+  assert.equal(spec.includes(".dwg"), false);
   assert.match(spec, /Install guide provided to the installing contractor\./);
   assert.match(spec, /href="\/assets\/pdfs\/ap\/Flexus_Test_Data_Sheet\.pdf">AP test data sheet<\/a>/);
   assert.match(spec, /<form name="cad-request" method="POST" data-netlify="true"/);

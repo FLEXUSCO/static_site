@@ -18,7 +18,7 @@
     to: /^[A-Za-z][A-Za-z0-9_-]{0,40}$/,
     blend: /^(CE275|SD255|NT265|CG218)$/,
     pack: /^(Full|AP|CP)$/,
-    from: /^(contact|cad-request)$/,
+    from: /^contact$/,
     utm_source: TOKEN,
     utm_medium: TOKEN,
     utm_campaign: TOKEN,
