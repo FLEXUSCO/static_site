@@ -1,4 +1,4 @@
-// Shared EcoPave site JS: nav active, mobile sheet, reveal, year, optional parallax
+// Shared site JS: nav active, mobile sheet, reveal, year, optional parallax
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const supportsInert = "inert" in HTMLElement.prototype;

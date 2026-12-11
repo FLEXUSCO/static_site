@@ -132,7 +132,6 @@
   };
   var DOCS = {
     flexus_ap_product_overview: ["ap_product_overview", "AP"],
-    Flexus_Test_Data_Sheet: ["ap_test_data_sheet", "AP"],
     "ap-details": ["ap_details", "AP"],
     flexus_cp_product_overview: ["cp_product_overview", "CP"],
     "cp-details": ["cp_details", "CP"]
@@ -164,7 +163,7 @@
     },
     material: { rubber_mulch: true, colored_granules: true, rubber_buffings: true },
     document: {
-      ap_product_overview: true, ap_test_data_sheet: true, ap_details: true,
+      ap_product_overview: true, ap_details: true,
       cp_product_overview: true, cp_details: true
     },
     series: { AP: true, CP: true },

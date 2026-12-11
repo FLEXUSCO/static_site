@@ -224,7 +224,8 @@ test("specifiers and materials keep their detailed facts", function () {
   assert.match(spec, /\/assets\/cad\/ap\/AP_STD\.dxf/);
   assert.equal(spec.includes(".dwg"), false);
   assert.match(spec, /Install guide provided to the installing contractor\./);
-  assert.match(spec, /href="\/assets\/pdfs\/ap\/Flexus_Test_Data_Sheet\.pdf">AP test data sheet<\/a>/);
+  assert.equal(spec.includes("Flexus_Test_Data_Sheet"), false);
+  assert.equal(spec.includes("97303"), false);
   assert.match(spec, /<form name="cad-request" method="POST" data-netlify="true"/);
   [
     "50 lb bags",
