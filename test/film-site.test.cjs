@@ -125,7 +125,7 @@ test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   assert.match(ap, /maximum cross slope of 2 percent/);
   assert.match(ap, /about 9,000 square feet/);
   assert.equal(/install_guide\.pdf|ADA/.test(ap), false);
-  assert.match(ap, /Install guide provided to the installing contractor\./);
+  assert.match(ap, /Installation guidance is provided with your quote\./);
   assert.match(ap, /ap-200-install-800\.webp/);
   assert.match(ap, /src="\/assets\/ap-swatch-sand-dune-800\.webp"/);
   assert.match(ap, /ap-swatch-sand-dune\.jpg 1080w/);
@@ -228,7 +228,7 @@ test("specifiers and materials keep their detailed facts", function () {
   assert.equal(/kiln/i.test(spec), false);
   assert.equal(/C1701/.test(spec), false);
   assert.equal(/15-minute/.test(spec), false);
-  assert.match(spec, /Install guide provided to the installing contractor\./);
+  assert.match(spec, /Installation guidance is provided with your quote\./);
   assert.equal(spec.includes("Flexus_Test_Data_Sheet"), false);
   assert.equal(spec.includes("97303"), false);
   assert.match(spec, /<form name="cad-request" method="POST" data-netlify="true"/);
