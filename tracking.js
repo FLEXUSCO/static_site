@@ -136,7 +136,11 @@
     flexus_cp_product_overview: ["cp_product_overview", "CP"],
     "cp-details": ["cp_details", "CP"],
     "Flexus_32-12-43_AP-Series": ["ap_spec", "AP"],
-    "Flexus_32-12-43_CP-Series": ["cp_spec", "CP"]
+    "Flexus_32-12-43_CP-Series": ["cp_spec", "CP"],
+    "Flexus-AP-CAD": ["ap_cad", "AP"],
+    "Flexus-CP-CAD": ["cp_cad", "CP"],
+    "Flexus-AP-package": ["ap_package", "AP"],
+    "Flexus-CP-package": ["cp_package", "CP"]
   };
   var REQUIRED = {
     contact_click: ["method", "placement"],
@@ -165,8 +169,8 @@
     },
     material: { rubber_mulch: true, colored_granules: true, rubber_buffings: true },
     document: {
-      ap_product_overview: true, ap_details: true, ap_spec: true, cad_detail: true,
-      cp_product_overview: true, cp_details: true, cp_spec: true
+      ap_product_overview: true, ap_details: true, ap_spec: true, ap_cad: true, ap_package: true, cad_detail: true,
+      cp_product_overview: true, cp_details: true, cp_spec: true, cp_cad: true, cp_package: true
     },
     series: { AP: true, CP: true },
     form_id: { contact: true },
@@ -236,7 +240,7 @@
     var dot = lower.lastIndexOf(".");
     if (dot < 0) return null;
     var ext = lower.slice(dot);
-    if (ext !== ".pdf" && ext !== ".dxf" && ext !== ".dwg" && ext !== ".docx") return null;
+    if (ext !== ".pdf" && ext !== ".dxf" && ext !== ".dwg" && ext !== ".docx" && ext !== ".zip") return null;
     var stem = file.slice(0, file.length - ext.length);
     var row = DOCS[stem];
     if (row) return sanitize("file_download", { document: row[0], series: row[1] });
