@@ -45,7 +45,7 @@ test("sitewide copy keeps the supply line and documented aggregate wording", fun
     assert.equal(/\bF\s+Flexus/.test(html), false, name);
     assert.equal(html.includes("FFlexus"), false, name);
   });
-  ["index.html", "pavement-systems.html", "specifiers.html", "about.html"].forEach(function (name) {
+  ["index.html", "pavement-systems.html", "about.html"].forEach(function (name) {
     assert.equal(read(name).includes(SUPPLY), true, name);
   });
   assert.equal(track.intentForLabel("see_pavement"), "series_nav");
@@ -205,8 +205,7 @@ test("specifiers and materials keep their detailed facts", function () {
     "not more than 104°F",
     "recommended maximum cross slope of 2 percent",
     "Greater than 200 in/hr",
-    "MS4",
-    SUPPLY
+    "MS4"
   ].forEach(function (fact) {
     assert.equal(spec.includes(fact), true, fact);
   });
@@ -217,7 +216,8 @@ test("specifiers and materials keep their detailed facts", function () {
   assert.equal(spec.includes("mix design"), false);
   assert.match(spec, /<strong>Temperature\.<\/strong>/);
   assert.match(spec, /CSI Division 32, Exterior Improvements\./);
-  assert.equal((spec.split(SUPPLY).length - 1), 1);
+  assert.equal(spec.includes(SUPPLY), false);
+  assert.equal((spec.match(/Tell us about the project or ask for a sample\. We can supply material with installation guidance for your contractor, or supply and install\. Budget pricing comes with your quote\./g) || []).length, 1);
   assert.equal(/install_guide\.pdf/.test(spec), false);
   assert.equal(/ADA/.test(spec), false);
   assert.match(spec, /\/assets\/cad\/ap\/AP_STD\.dxf/);
@@ -228,7 +228,8 @@ test("specifiers and materials keep their detailed facts", function () {
   assert.equal(/kiln/i.test(spec), false);
   assert.equal(/C1701/.test(spec), false);
   assert.equal(/15-minute/.test(spec), false);
-  assert.match(spec, /Installation guidance is provided with your quote\./);
+  assert.equal(spec.includes("Installation guidance is provided with your quote."), false);
+  assert.equal((spec.match(/installation guidance/g) || []).length, 1);
   assert.equal(spec.includes("Flexus_Test_Data_Sheet"), false);
   assert.equal(spec.includes("97303"), false);
   assert.match(spec, /<form name="cad-request" method="POST" data-netlify="true"/);

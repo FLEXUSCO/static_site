@@ -191,7 +191,11 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .grid2 figcaption.note { margin-top: 10px; }
 .lede:has(+ .grid2),
 .lede:has(+ .palette-grid) { margin-bottom: 24px; }
-.list + .note { margin-top: 28px; }
+.list + .note,
+.doclist + .note,
+.list + .lede { margin-top: 28px; }
+.doclist + .table { margin-top: 28px; }
+.hero-cta + .spec-topics { margin-top: 32px; }
 main.airy .hero.small:has(+ .film-panels) { padding-bottom: 32px; }
 .grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
 
