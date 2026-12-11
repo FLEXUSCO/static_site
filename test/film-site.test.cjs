@@ -45,7 +45,7 @@ test("sitewide copy keeps the supply line and documented aggregate wording", fun
     assert.equal(/\bF\s+Flexus/.test(html), false, name);
     assert.equal(html.includes("FFlexus"), false, name);
   });
-  ["index.html", "pavement-systems.html", "specifiers.html", "about.html"].forEach(function (name) {
+  ["index.html", "pavement-systems.html", "about.html"].forEach(function (name) {
     assert.equal(read(name).includes(SUPPLY), true, name);
   });
   assert.equal(track.intentForLabel("see_pavement"), "series_nav");
@@ -65,7 +65,7 @@ test("home is a short film page with one hero action", function () {
   assert.match(html, /data-cta-label="pavement_card_ap"/);
   assert.match(html, /data-cta-label="pavement_card_cp"/);
   assert.match(html, /data-cta-label="spec_support"/);
-  assert.match(html, /<span>Mix<\/span><strong>Rock and recycled tire rubber\.<\/strong>/);
+  assert.match(html, /<span>Materials<\/span><strong>Rock and recycled tire rubber\.<\/strong>/);
   assert.match(html, /<span>Aggregate<\/span><strong>Exposed natural aggregate on AP\. Granite on CP\.<\/strong>/);
   assert.match(html, /<span>Install<\/span><strong>Poured in place\.<\/strong>/);
   assert.match(html, /<span>Use<\/span><strong>Pedestrian only\.<\/strong>/);
@@ -74,14 +74,16 @@ test("home is a short film page with one hero action", function () {
   assert.match(css, /h1, h2, h3 \{ text-wrap: balance; \}/);
   assert.match(css, /p \{ text-wrap: pretty; \}/);
   assert.match(html, /Porous rubber pavement for parks, trails and greenways/);
-  assert.match(html, /Two looks/);
+  assert.match(html, /built for people on foot/);
+  assert.equal(html.includes("It is for people on foot, not for vehicles."), false);
+  assert.equal(html.includes("Two looks"), false);
+  assert.equal(html.includes("costs less than AP"), false);
   assert.equal(html.includes("Built for cities"), false);
   assert.equal(html.includes("public works"), false);
-  assert.match(html, /costs less than AP/);
   assert.equal(html.includes("$"), false);
-  assert.match(html, /Rubber mulch and granules/);
-  assert.match(html, /tree wells/);
-  assert.match(html, /super sacks/);
+  assert.match(html, /See materials/);
+  assert.match(html, /Rubber mulch, colored granules and buffings ship in 50 lb bags and super sacks across Georgia and the Southeast\. <a href="\/materials">See materials<\/a>\./);
+  assert.equal(html.includes("tree wells"), false);
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.match(html, /href="\/projects\/mary-esther-azalea-trail"/);
   assert.match(html, /Flexus Materials Ltd Co in Atlanta sells AP and CP systems/);
@@ -101,7 +103,8 @@ test("home is a short film page with one hero action", function () {
 test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   const ap = read("pavement-ap.html");
   const cp = read("pavement-cp.html");
-  assert.match(ap, /Same paths as CP: greenways, trails, park paths, sidewalks, and tree wells/);
+  assert.equal(ap.includes("Same paths as CP: greenways, trails, park paths, sidewalks, and tree wells"), false);
+  assert.match(ap, /natural stone look/);
   assert.match(ap, /class="spec-strip"/);
   assert.match(ap, /spec-code">AP-150,<\/span> <span class="spec-code">AP-200,<\/span> <span class="spec-code">AP-250<\/span>/);
   assert.match(ap, /<span>Binder<\/span><strong>Moisture-cured polyurethane<\/strong>/);
@@ -116,13 +119,13 @@ test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   assert.match(ap, /AP-150 at 1\.5 in \(38 mm\), AP-200 at 2\.0 in \(51 mm\), AP-250 at 2\.5 in \(64 mm\)/);
   assert.match(ap, /Textured, matte, stone-forward/);
   assert.equal(/11 percent|50:50|10\.34/.test(ap), false);
-  assert.match(ap, /Sand Dune, Coastal Granite, Charcoal Earth, Natural Trail/);
+  assert.match(ap, /Sand Dune, Coastal Stone, Charcoal Earth, Natural Trail/);
   assert.match(ap, /Not for vehicles/);
   assert.match(ap, /botanical gardens, zoo paths, courtyards/);
   assert.match(ap, /maximum cross slope of 2 percent/);
-  assert.match(ap, /about 9,000 sf/);
+  assert.match(ap, /about 9,000 square feet/);
   assert.equal(/install_guide\.pdf|ADA/.test(ap), false);
-  assert.match(ap, /Install guide provided to the installing contractor\./);
+  assert.match(ap, /Installation guidance is provided with your quote\./);
   assert.match(ap, /ap-200-install-800\.webp/);
   assert.match(ap, /src="\/assets\/ap-swatch-sand-dune-800\.webp"/);
   assert.match(ap, /ap-swatch-sand-dune\.jpg 1080w/);
@@ -133,7 +136,8 @@ test("AP and CP keep cut-sheet facts under a short spec strip", function () {
   ["ap-swatch-sand-dune-800.webp", "ap-swatch-coastal-granite-800.webp", "ap-swatch-charcoal-earth-800.webp", "ap-swatch-natural-trail-800.webp"].forEach(function (file) {
     assert.equal(fs.existsSync(path.join(root, "assets", file)), true, file);
   });
-  assert.match(cp, /Same paths as AP: greenways, trails, park paths, sidewalks, and tree wells/);
+  assert.equal(cp.includes("Same paths as AP: greenways, trails, park paths, sidewalks, and tree wells"), false);
+  assert.equal((visible(cp).match(/costs less than AP/g) || []).length, 1);
   assert.equal(cp.includes("public works"), false);
   assert.match(cp, /CP-150 at 1\.5 in \(38 mm\), CP-200 at 2\.0 in \(51 mm\), CP-250 at 2\.5 in \(64 mm\)/);
   assert.match(cp, /Textured, exposed granite aggregate/);
@@ -193,28 +197,41 @@ test("specifiers and materials keep their detailed facts", function () {
   const materials = read("materials.html");
   [
     "CSI Division 32",
-    "ASTM D698",
-    "95 percent Standard Proctor",
     "ASTM No. 57",
     "ASTM No. 2",
+    "ASTM D448 size No. 89",
+    "moisture-cured polyurethane binder",
     "50°F and rising",
     "not more than 104°F",
-    "Initial set 4 to 8 hours",
-    "Working time about 20 minutes at 70°F",
     "recommended maximum cross slope of 2 percent",
-    "MS4",
-    "not to alter it",
-    SUPPLY
+    "Greater than 200 in/hr",
+    "MS4"
   ].forEach(function (fact) {
     assert.equal(spec.includes(fact), true, fact);
   });
-  assert.match(spec, /<summary>Weather and cure, from the guides\.<\/summary>/);
-  assert.match(spec, /<summary>Flexus pavement is an exterior walking surface\.<\/summary>/);
+  assert.equal(spec.includes("13,500"), false);
+  assert.equal(spec.includes("screeded"), false);
+  assert.equal(spec.includes("Working time"), false);
+  assert.equal(spec.includes("45°"), false);
+  assert.equal(spec.includes("mix design"), false);
+  assert.match(spec, /<strong>Temperature\.<\/strong>/);
   assert.match(spec, /CSI Division 32, Exterior Improvements\./);
-  assert.equal((spec.match(/<summary>Supply only, with install guidance for your contractor, or supplied and installed by Flexus\.<\/summary>/g) || []).length, 2);
-  assert.equal(/install_guide\.pdf|assets\/cad\/|ADA/.test(spec), false);
-  assert.match(spec, /Install guide provided to the installing contractor\./);
-  assert.match(spec, /href="\/assets\/pdfs\/ap\/Flexus_Test_Data_Sheet\.pdf">AP test data sheet<\/a>/);
+  assert.equal(spec.includes(SUPPLY), false);
+  assert.equal((spec.match(/Tell us about the project or ask for a sample\. We can supply material with installation guidance for your contractor, or supply and install\. Budget pricing comes with your quote\./g) || []).length, 1);
+  assert.equal(/install_guide\.pdf/.test(spec), false);
+  assert.equal(/ADA/.test(spec), false);
+  assert.match(spec, /\/assets\/cad\/ap\/AP_STD\.dxf/);
+  assert.equal(spec.includes("/assets/cad/ap/AP_OC.dwg"), true);
+  assert.equal(spec.includes("/assets/spec/Flexus_32-12-43_AP-Series.docx"), true);
+  assert.equal(spec.includes("CSI MasterFormat Section 32 12 43, Porous Flexible Paving"), true);
+  assert.equal(/not posted/i.test(spec), false);
+  assert.equal(/kiln/i.test(spec), false);
+  assert.equal(/C1701/.test(spec), false);
+  assert.equal(/15-minute/.test(spec), false);
+  assert.equal(spec.includes("Installation guidance is provided with your quote."), false);
+  assert.equal((spec.match(/installation guidance/g) || []).length, 1);
+  assert.equal(spec.includes("Flexus_Test_Data_Sheet"), false);
+  assert.equal(spec.includes("97303"), false);
   assert.match(spec, /<form name="cad-request" method="POST" data-netlify="true"/);
   [
     "50 lb bags",

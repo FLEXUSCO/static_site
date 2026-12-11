@@ -18,7 +18,7 @@
     to: /^[A-Za-z][A-Za-z0-9_-]{0,40}$/,
     blend: /^(CE275|SD255|NT265|CG218)$/,
     pack: /^(Full|AP|CP)$/,
-    from: /^(contact|cad-request)$/,
+    from: /^contact$/,
     utm_source: TOKEN,
     utm_medium: TOKEN,
     utm_campaign: TOKEN,
@@ -132,10 +132,15 @@
   };
   var DOCS = {
     flexus_ap_product_overview: ["ap_product_overview", "AP"],
-    Flexus_Test_Data_Sheet: ["ap_test_data_sheet", "AP"],
     "ap-details": ["ap_details", "AP"],
     flexus_cp_product_overview: ["cp_product_overview", "CP"],
-    "cp-details": ["cp_details", "CP"]
+    "cp-details": ["cp_details", "CP"],
+    "Flexus_32-12-43_AP-Series": ["ap_spec", "AP"],
+    "Flexus_32-12-43_CP-Series": ["cp_spec", "CP"],
+    "Flexus-AP-CAD": ["ap_cad", "AP"],
+    "Flexus-CP-CAD": ["cp_cad", "CP"],
+    "Flexus-AP-package": ["ap_package", "AP"],
+    "Flexus-CP-package": ["cp_package", "CP"]
   };
   var REQUIRED = {
     contact_click: ["method", "placement"],
@@ -164,8 +169,8 @@
     },
     material: { rubber_mulch: true, colored_granules: true, rubber_buffings: true },
     document: {
-      ap_product_overview: true, ap_test_data_sheet: true, ap_details: true,
-      cp_product_overview: true, cp_details: true
+      ap_product_overview: true, ap_details: true, ap_spec: true, ap_cad: true, ap_package: true, cad_detail: true,
+      cp_product_overview: true, cp_details: true, cp_spec: true, cp_cad: true, cp_package: true
     },
     series: { AP: true, CP: true },
     form_id: { contact: true },
@@ -231,10 +236,17 @@
   function pdfEvent(href) {
     var path = String(href || "").split("?")[0].split("#")[0];
     var file = path.split("/").pop() || "";
-    if (file.slice(-4).toLowerCase() !== ".pdf") return null;
-    var row = DOCS[file.slice(0, -4)];
-    if (!row) return null;
-    return sanitize("file_download", { document: row[0], series: row[1] });
+    var lower = file.toLowerCase();
+    var dot = lower.lastIndexOf(".");
+    if (dot < 0) return null;
+    var ext = lower.slice(dot);
+    if (ext !== ".pdf" && ext !== ".dxf" && ext !== ".dwg" && ext !== ".docx" && ext !== ".zip") return null;
+    var stem = file.slice(0, file.length - ext.length);
+    var row = DOCS[stem];
+    if (row) return sanitize("file_download", { document: row[0], series: row[1] });
+    if (ext !== ".dxf" && ext !== ".dwg") return null;
+    var series = stem.toUpperCase().indexOf("CP") === 0 ? "CP" : "AP";
+    return sanitize("file_download", { document: "cad_detail", series: series });
   }
 
   function materialEvent(input, trusted) {

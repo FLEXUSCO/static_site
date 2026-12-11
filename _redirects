@@ -1,4 +1,5 @@
 # Old URLs. First match wins. Query strings are kept when the target has none.
+/assets/pdfs/ap/Flexus_Test_Data_Sheet.pdf   /pavement-systems/ap   301
 # Paths that must set topic or to are rewritten to the legacy-redirect function
 # with no query of their own, so the incoming query is forwarded and then merged.
 /ap                         /pavement-systems/ap            301
@@ -64,6 +65,7 @@
 /about.html                 /about                            301!
 /contact.html               /contact                          301!
 /privacy.html               /privacy                          301!
+/flexible-porous-pavement.html    /flexible-porous-pavement    301!
 
 # Pretty URLs for the current pages.
 /thanks                     /thanks.html                    200
@@ -79,3 +81,4 @@
 /about                      /about.html                     200
 /contact                    /contact.html                   200
 /privacy                    /privacy.html                   200
+/flexible-porous-pavement         /flexible-porous-pavement.html  200

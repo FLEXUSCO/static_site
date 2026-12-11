@@ -1,4 +1,4 @@
-// Shared EcoPave site JS: nav active, mobile sheet, reveal, year, optional parallax
+// Shared site JS: nav active, mobile sheet, reveal, year, optional parallax
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const supportsInert = "inert" in HTMLElement.prototype;
@@ -477,7 +477,7 @@ if (heroMedia && !prefersReducedMotion) {
   bar.className = 'mobile-action-bar';
   bar.setAttribute('role', 'region');
   bar.setAttribute('aria-label', 'Contact Flexus');
-  bar.innerHTML = '<a class="pill" href="tel:+17707426016">Call</a><a class="pill primary" href="/contact?topic=spec-support">Specification support</a>';
+  bar.innerHTML = '<a class="pill" href="tel:+17707426016">Call</a><a class="pill" href="/contact?topic=sample">Request a sample</a><a class="pill primary" href="/contact?topic=spec-support">Specification support</a>';
   document.body.appendChild(bar);
 })();
 
@@ -564,7 +564,7 @@ if (heroMedia && !prefersReducedMotion) {
     'CE275': 'Charcoal Earth',
     'SD255': 'Sand Dune',
     'NT265': 'Natural Trail',
-    'CG218': 'Coastal Granite',
+    'CG218': 'Coastal Stone',
   };
   const blendName = blendMap[blend];
   if (!blendName) return;
