@@ -17,7 +17,7 @@ ANSI_1252
   9
 $LASTSAVEDBY
   1
-Flexus Materials Ltd Co
+cmcqueen
   9
 $REQUIREDVERSIONS
 160
@@ -97,7 +97,7 @@ $TRACEWID
   9
 $TEXTSTYLE
   7
-OpenSans
+FLX-SANS
   9
 $CLAYER
   8
@@ -265,7 +265,7 @@ $DIMBLK2
   9
 $DIMSTYLE
   2
-EZDXF
+FLEXUS
   9
 $DIMCLRD
  70
@@ -337,7 +337,7 @@ $DIMALTTD
   9
 $DIMTXSTY
   7
-OpenSansCondensed-Light
+FLX-SANS-M
   9
 $DIMAUNIT
  70
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-FA
+FD
   9
 $SURFTAB1
  70
@@ -865,7 +865,7 @@ $PLINEGEN
   9
 $PSLTSCALE
  70
-1
+0
   9
 $TREEDEPTH
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{6CCBF67A-73A7-4433-A1D1-10ECC0EC232C}
+{AC95EF11-B38C-4EE4-AE32-9AC16931D2BE}
   9
 $VERSIONGUID
   2
-{93BC2DC4-58CF-4C4A-BE36-2E064D34F2B4}
+{51D4C350-96D8-45E9-8397-E83DB0304689}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1473,7 +1473,7 @@ LTYPE
 100
 AcDbSymbolTable
  70
-21
+23
   0
 LTYPE
   5
@@ -2225,6 +2225,66 @@ Divide(.5x) _ . _ . _ . _ . _ . _ . _ . _
  74
 0
   0
+LTYPE
+  5
+8A
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+FLX_GEOT
+ 70
+0
+  3
+Flexus geotextile __ __ __
+ 72
+65
+ 73
+2
+ 40
+0.35632183908045983
+ 49
+0.24137931034482762
+ 74
+0
+ 49
+-0.1149425287356322
+ 74
+0
+  0
+LTYPE
+  5
+8B
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+FLX_GEOT_P
+ 70
+0
+  3
+Flexus geotextile legend __ __ __
+ 72
+65
+ 73
+2
+ 40
+0.08611111111111111
+ 49
+0.058333333333333334
+ 74
+0
+ 49
+-0.027777777777777776
+ 74
+0
+  0
 ENDTAB
   0
 TABLE
@@ -2291,7 +2351,7 @@ Continuous
   0
 LAYER
   5
-8A
+8C
 330
 1
 100
@@ -2315,7 +2375,7 @@ Continuous
   0
 LAYER
   5
-8B
+8D
 330
 1
 100
@@ -2339,7 +2399,7 @@ Continuous
   0
 LAYER
   5
-8C
+8E
 330
 1
 100
@@ -2363,7 +2423,7 @@ Continuous
   0
 LAYER
   5
-8D
+8F
 330
 1
 100
@@ -2387,7 +2447,7 @@ Continuous
   0
 LAYER
   5
-8E
+90
 330
 1
 100
@@ -2401,7 +2461,7 @@ C-GEOT
  62
 7
   6
-DASHED
+FLX_GEOT
 370
 35
 390
@@ -2411,7 +2471,7 @@ DASHED
   0
 LAYER
   5
-8F
+91
 330
 1
 100
@@ -2435,7 +2495,7 @@ Continuous
   0
 LAYER
   5
-90
+92
 330
 1
 100
@@ -2459,7 +2519,7 @@ Continuous
   0
 LAYER
   5
-91
+93
 330
 1
 100
@@ -2483,7 +2543,7 @@ Continuous
   0
 LAYER
   5
-92
+94
 330
 1
 100
@@ -2507,7 +2567,7 @@ Continuous
   0
 LAYER
   5
-93
+95
 330
 1
 100
@@ -2531,7 +2591,7 @@ Continuous
   0
 LAYER
   5
-94
+96
 330
 1
 100
@@ -2555,7 +2615,7 @@ Continuous
   0
 LAYER
   5
-95
+97
 330
 1
 100
@@ -2579,7 +2639,7 @@ Continuous
   0
 LAYER
   5
-96
+98
 330
 1
 100
@@ -2603,7 +2663,7 @@ Continuous
   0
 LAYER
   5
-97
+99
 330
 1
 100
@@ -2627,7 +2687,7 @@ Continuous
   0
 LAYER
   5
-98
+9A
 330
 1
 100
@@ -2651,7 +2711,7 @@ Continuous
   0
 LAYER
   5
-99
+9B
 330
 1
 100
@@ -2675,7 +2735,7 @@ Continuous
   0
 LAYER
   5
-9A
+9C
 330
 1
 100
@@ -2709,7 +2769,7 @@ STYLE
 100
 AcDbSymbolTable
  70
-32
+7
   0
 STYLE
   5
@@ -2741,707 +2801,7 @@ txt
   0
 STYLE
   5
-41
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSans-Light
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSans-Light.ttf
-  4
-
-  0
-STYLE
-  5
-42
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSans-Light-Italic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSans-LightItalic.ttf
-  4
-
-  0
-STYLE
-  5
-43
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSans
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSans-Regular.ttf
-  4
-
-  0
-STYLE
-  5
-44
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSans-Italic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSans-Italic.ttf
-  4
-
-  0
-STYLE
-  5
-45
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSans-SemiBold
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSans-SemiBold.ttf
-  4
-
-  0
-STYLE
-  5
-46
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSans-SemiBoldItalic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSans-SemiBoldItalic.ttf
-  4
-
-  0
-STYLE
-  5
-47
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSans-Bold
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSans-Bold.ttf
-  4
-
-  0
-STYLE
-  5
-48
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSans-BoldItalic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSans-BoldItalic.ttf
-  4
-
-  0
-STYLE
-  5
-49
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSans-ExtraBold
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSans-ExtraBold.ttf
-  4
-
-  0
-STYLE
-  5
-4A
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSans-ExtraBoldItalic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSans-ExtraBoldItalic.ttf
-  4
-
-  0
-STYLE
-  5
-4B
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSansCondensed-Bold
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSansCondensed-Bold.ttf
-  4
-
-  0
-STYLE
-  5
-4C
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSansCondensed-Light
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSansCondensed-Light.ttf
-  4
-
-  0
-STYLE
-  5
-4D
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-OpenSansCondensed-Italic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-OpenSansCondensed-LightItalic.ttf
-  4
-
-  0
-STYLE
-  5
-4E
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationSans
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationSans-Regular.ttf
-  4
-
-  0
-STYLE
-  5
-4F
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationSans-Bold
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationSans-Bold.ttf
-  4
-
-  0
-STYLE
-  5
-50
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationSans-BoldItalic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationSans-BoldItalic.ttf
-  4
-
-  0
-STYLE
-  5
-51
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationSans-Italic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationSans-Italic.ttf
-  4
-
-  0
-STYLE
-  5
-52
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationSerif
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationSerif-Regular.ttf
-  4
-
-  0
-STYLE
-  5
-53
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationSerif-Bold
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationSerif-Bold.ttf
-  4
-
-  0
-STYLE
-  5
-54
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationSerif-BoldItalic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationSerif-BoldItalic.ttf
-  4
-
-  0
-STYLE
-  5
-55
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationSerif-Italic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationSerif-Italic.ttf
-  4
-
-  0
-STYLE
-  5
-56
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationMono
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationMono-Regular.ttf
-  4
-
-  0
-STYLE
-  5
-57
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationMono-Bold
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationMono-Bold.ttf
-  4
-
-  0
-STYLE
-  5
-58
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationMono-BoldItalic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationMono-BoldItalic.ttf
-  4
-
-  0
-STYLE
-  5
-59
-330
-5
-100
-AcDbSymbolTableRecord
-100
-AcDbTextStyleTableRecord
-  2
-LiberationMono-Italic
- 70
-0
- 40
-0.0
- 41
-1.0
- 50
-0.0
- 71
-0
- 42
-2.5
-  3
-LiberationMono-Italic.ttf
-  4
-
-  0
-STYLE
-  5
-9B
+9D
 330
 5
 100
@@ -3469,7 +2829,7 @@ arial.ttf
   0
 STYLE
   5
-9C
+9E
 330
 5
 100
@@ -3497,7 +2857,7 @@ arial.ttf
   0
 STYLE
   5
-9D
+9F
 330
 5
 100
@@ -3525,7 +2885,7 @@ arialbd.ttf
   0
 STYLE
   5
-9E
+A0
 330
 5
 100
@@ -3553,7 +2913,7 @@ arialbd.ttf
   0
 STYLE
   5
-9F
+A1
 330
 5
 100
@@ -3581,7 +2941,7 @@ arial.ttf
   0
 STYLE
   5
-A0
+A2
 330
 5
 100
@@ -3647,7 +3007,7 @@ APPID
 100
 AcDbSymbolTable
  70
-3
+2
   0
 APPID
   5
@@ -3665,7 +3025,7 @@ ACAD
   0
 APPID
   5
-F7
+FC
 330
 3
 100
@@ -3674,20 +3034,6 @@ AcDbSymbolTableRecord
 AcDbRegAppTableRecord
   2
 HATCHBACKGROUNDCOLOR
- 70
-0
-  0
-APPID
-  5
-F8
-330
-3
-100
-AcDbSymbolTableRecord
-100
-AcDbRegAppTableRecord
-  2
-EZDXF
  70
 0
   0
@@ -3703,7 +3049,7 @@ DIMSTYLE
 100
 AcDbSymbolTable
  70
-13
+2
 100
 AcDbDimStyleTable
   0
@@ -3845,1533 +3191,7 @@ Standard
   0
 DIMSTYLE
 105
-73
-330
-4
-100
-AcDbSymbolTableRecord
-100
-AcDbDimStyleTableRecord
-  2
-EZDXF
- 70
-0
- 40
-1.0
- 41
-0.175
- 42
-0.125
- 43
-3.75
- 44
-0.375
- 45
-0.0
- 46
-0.0
- 47
-0.0
- 48
-0.0
- 49
-2.5
-140
-0.25
-141
-2.5
-142
-0.0
-143
-0.03937007874
-144
-100.0
-145
-0.0
-146
-0.5
-147
-0.1
-148
-0.0
- 69
-0
- 70
-0
- 71
-0
- 72
-0
- 73
-0
- 74
-0
- 75
-0
- 76
-0
- 77
-1
- 78
-12
- 79
-3
-170
-0
-171
-3
-172
-1
-173
-0
-174
-0
-175
-0
-176
-0
-177
-0
-178
-0
-179
-2
-271
-2
-272
-2
-273
-2
-274
-3
-275
-0
-276
-0
-277
-2
-278
-46
-279
-2
-280
-0
-281
-0
-282
-0
-283
-0
-284
-8
-285
-0
-286
-0
-288
-1
-289
-3
-290
-0
-340
-4C
-342
-74
-371
--2
-372
--2
-  0
-DIMSTYLE
-105
-7C
-330
-4
-100
-AcDbSymbolTableRecord
-100
-AcDbDimStyleTableRecord
-  2
-EZ_M_100_H25_CM
- 70
-0
- 40
-1.0
- 41
-0.25
- 42
-0.125
- 43
-3.75
- 44
-0.375
- 45
-0.0
- 46
-0.0
- 47
-0.0
- 48
-0.0
- 49
-2.5
-140
-0.25
-141
-2.5
-142
-0.125
-143
-0.03937007874
-144
-100.0
-145
-0.0
-146
-0.5
-147
-0.1
-148
-0.0
- 69
-0
- 70
-0
- 71
-0
- 72
-0
- 73
-0
- 74
-0
- 75
-0
- 76
-0
- 77
-1
- 78
-12
- 79
-3
-170
-0
-171
-3
-172
-1
-173
-0
-174
-0
-175
-0
-176
-0
-177
-0
-178
-0
-179
-2
-271
-2
-272
-2
-273
-2
-274
-3
-275
-0
-276
-0
-277
-2
-278
-46
-279
-2
-280
-0
-281
-0
-282
-0
-283
-0
-284
-8
-285
-0
-286
-0
-288
-1
-289
-3
-290
-0
-340
-4C
-371
--2
-372
--2
-  0
-DIMSTYLE
-105
-7D
-330
-4
-100
-AcDbSymbolTableRecord
-100
-AcDbDimStyleTableRecord
-  2
-EZ_M_50_H25_CM
- 70
-0
- 40
-1.0
- 41
-0.125
- 42
-0.0625
- 43
-3.75
- 44
-0.1875
- 45
-0.0
- 46
-0.0
- 47
-0.0
- 48
-0.0
- 49
-2.5
-140
-0.125
-141
-2.5
-142
-0.0625
-143
-0.03937007874
-144
-100.0
-145
-0.0
-146
-0.5
-147
-0.05
-148
-0.0
- 69
-0
- 70
-0
- 71
-0
- 72
-0
- 73
-0
- 74
-0
- 75
-0
- 76
-0
- 77
-1
- 78
-12
- 79
-3
-170
-0
-171
-3
-172
-1
-173
-0
-174
-0
-175
-0
-176
-0
-177
-0
-178
-0
-179
-2
-271
-2
-272
-2
-273
-2
-274
-3
-275
-0
-276
-0
-277
-2
-278
-46
-279
-2
-280
-0
-281
-0
-282
-0
-283
-0
-284
-8
-285
-0
-286
-0
-288
-1
-289
-3
-290
-0
-340
-4C
-371
--2
-372
--2
-  0
-DIMSTYLE
-105
-7E
-330
-4
-100
-AcDbSymbolTableRecord
-100
-AcDbDimStyleTableRecord
-  2
-EZ_M_25_H25_CM
- 70
-0
- 40
-1.0
- 41
-0.0625
- 42
-0.03125
- 43
-3.75
- 44
-0.09375
- 45
-0.0
- 46
-0.0
- 47
-0.0
- 48
-0.0
- 49
-2.5
-140
-0.0625
-141
-2.5
-142
-0.03125
-143
-0.03937007874
-144
-100.0
-145
-0.0
-146
-0.5
-147
-0.025
-148
-0.0
- 69
-0
- 70
-0
- 71
-0
- 72
-0
- 73
-0
- 74
-0
- 75
-0
- 76
-0
- 77
-1
- 78
-12
- 79
-3
-170
-0
-171
-3
-172
-1
-173
-0
-174
-0
-175
-0
-176
-0
-177
-0
-178
-0
-179
-2
-271
-2
-272
-2
-273
-2
-274
-3
-275
-0
-276
-0
-277
-2
-278
-46
-279
-2
-280
-0
-281
-0
-282
-0
-283
-0
-284
-8
-285
-0
-286
-0
-288
-1
-289
-3
-290
-0
-340
-4C
-371
--2
-372
--2
-  0
-DIMSTYLE
-105
-7F
-330
-4
-100
-AcDbSymbolTableRecord
-100
-AcDbDimStyleTableRecord
-  2
-EZ_M_20_H25_CM
- 70
-0
- 40
-1.0
- 41
-0.05
- 42
-0.025
- 43
-3.75
- 44
-0.07500000000000001
- 45
-0.0
- 46
-0.0
- 47
-0.0
- 48
-0.0
- 49
-2.5
-140
-0.05
-141
-2.5
-142
-0.025
-143
-0.03937007874
-144
-100.0
-145
-0.0
-146
-0.5
-147
-0.020000000000000004
-148
-0.0
- 69
-0
- 70
-0
- 71
-0
- 72
-0
- 73
-0
- 74
-0
- 75
-0
- 76
-0
- 77
-1
- 78
-12
- 79
-3
-170
-0
-171
-3
-172
-1
-173
-0
-174
-0
-175
-0
-176
-0
-177
-0
-178
-0
-179
-2
-271
-2
-272
-2
-273
-2
-274
-3
-275
-0
-276
-0
-277
-2
-278
-46
-279
-2
-280
-0
-281
-0
-282
-0
-283
-0
-284
-8
-285
-0
-286
-0
-288
-1
-289
-3
-290
-0
-340
-4C
-371
--2
-372
--2
-  0
-DIMSTYLE
-105
-80
-330
-4
-100
-AcDbSymbolTableRecord
-100
-AcDbDimStyleTableRecord
-  2
-EZ_M_10_H25_CM
- 70
-0
- 40
-1.0
- 41
-0.025
- 42
-0.0125
- 43
-3.75
- 44
-0.037500000000000006
- 45
-0.0
- 46
-0.0
- 47
-0.0
- 48
-0.0
- 49
-2.5
-140
-0.025
-141
-2.5
-142
-0.0125
-143
-0.03937007874
-144
-100.0
-145
-0.0
-146
-0.5
-147
-0.010000000000000002
-148
-0.0
- 69
-0
- 70
-0
- 71
-0
- 72
-0
- 73
-0
- 74
-0
- 75
-0
- 76
-0
- 77
-1
- 78
-12
- 79
-3
-170
-0
-171
-3
-172
-1
-173
-0
-174
-0
-175
-0
-176
-0
-177
-0
-178
-0
-179
-2
-271
-2
-272
-2
-273
-2
-274
-3
-275
-0
-276
-0
-277
-2
-278
-46
-279
-2
-280
-0
-281
-0
-282
-0
-283
-0
-284
-8
-285
-0
-286
-0
-288
-1
-289
-3
-290
-0
-340
-4C
-371
--2
-372
--2
-  0
-DIMSTYLE
-105
-81
-330
-4
-100
-AcDbSymbolTableRecord
-100
-AcDbDimStyleTableRecord
-  2
-EZ_M_5_H25_CM
- 70
-0
- 40
-1.0
- 41
-0.0125
- 42
-0.00625
- 43
-3.75
- 44
-0.018750000000000003
- 45
-0.0
- 46
-0.0
- 47
-0.0
- 48
-0.0
- 49
-2.5
-140
-0.0125
-141
-2.5
-142
-0.00625
-143
-0.03937007874
-144
-100.0
-145
-0.0
-146
-0.5
-147
-0.005000000000000001
-148
-0.0
- 69
-0
- 70
-0
- 71
-0
- 72
-0
- 73
-0
- 74
-0
- 75
-0
- 76
-0
- 77
-1
- 78
-12
- 79
-3
-170
-0
-171
-3
-172
-1
-173
-0
-174
-0
-175
-0
-176
-0
-177
-0
-178
-0
-179
-2
-271
-2
-272
-2
-273
-2
-274
-3
-275
-0
-276
-0
-277
-2
-278
-46
-279
-2
-280
-0
-281
-0
-282
-0
-283
-0
-284
-8
-285
-0
-286
-0
-288
-1
-289
-3
-290
-0
-340
-4C
-371
--2
-372
--2
-  0
-DIMSTYLE
-105
-82
-330
-4
-100
-AcDbSymbolTableRecord
-100
-AcDbDimStyleTableRecord
-  2
-EZ_M_1_H25_CM
- 70
-0
- 40
-1.0
- 41
-0.0025
- 42
-0.00125
- 43
-3.75
- 44
-0.00375
- 45
-0.0
- 46
-0.0
- 47
-0.0
- 48
-0.0
- 49
-2.5
-140
-0.0025
-141
-2.5
-142
-0.00125
-143
-0.03937007874
-144
-100.0
-145
-0.0
-146
-0.5
-147
-0.001
-148
-0.0
- 69
-0
- 70
-0
- 71
-0
- 72
-0
- 73
-0
- 74
-0
- 75
-0
- 76
-0
- 77
-1
- 78
-12
- 79
-3
-170
-0
-171
-3
-172
-1
-173
-0
-174
-0
-175
-0
-176
-0
-177
-0
-178
-0
-179
-2
-271
-2
-272
-2
-273
-2
-274
-3
-275
-0
-276
-0
-277
-2
-278
-46
-279
-2
-280
-0
-281
-0
-282
-0
-283
-0
-284
-8
-285
-0
-286
-0
-288
-1
-289
-3
-290
-0
-340
-4C
-371
--2
-372
--2
-  0
-DIMSTYLE
-105
-83
-330
-4
-100
-AcDbSymbolTableRecord
-100
-AcDbDimStyleTableRecord
-  2
-EZ_RADIUS
- 70
-0
- 40
-1.0
- 41
-0.25
- 42
-0.125
- 43
-3.75
- 44
-0.375
- 45
-0.0
- 46
-0.0
- 47
-0.0
- 48
-0.0
- 49
-2.5
-140
-0.25
-141
-0.0
-142
-0.0
-143
-0.03937007874
-144
-100.0
-145
-0.0
-146
-0.5
-147
-0.1
-148
-0.0
- 69
-0
- 70
-0
- 71
-0
- 72
-0
- 73
-0
- 74
-0
- 75
-0
- 76
-0
- 77
-1
- 78
-12
- 79
-3
-170
-0
-171
-3
-172
-0
-173
-0
-174
-0
-175
-0
-176
-0
-177
-0
-178
-0
-179
-2
-271
-2
-272
-2
-273
-2
-274
-3
-275
-0
-276
-0
-277
-2
-278
-46
-279
-1
-280
-0
-281
-0
-282
-0
-283
-0
-284
-8
-285
-0
-286
-0
-288
-1
-289
-3
-290
-0
-340
-4C
-342
-84
-371
--2
-372
--2
-  0
-DIMSTYLE
-105
-88
-330
-4
-100
-AcDbSymbolTableRecord
-100
-AcDbDimStyleTableRecord
-  2
-EZ_RADIUS_INSIDE
- 70
-0
- 40
-1.0
- 41
-0.25
- 42
-0.125
- 43
-3.75
- 44
-0.375
- 45
-0.0
- 46
-0.0
- 47
-0.0
- 48
-0.0
- 49
-2.5
-140
-0.25
-141
-0.0
-142
-0.0
-143
-0.03937007874
-144
-100.0
-145
-0.0
-146
-0.5
-147
-0.1
-148
-0.0
- 69
-0
- 70
-0
- 71
-0
- 72
-0
- 73
-0
- 74
-0
- 75
-0
- 76
-0
- 77
-0
- 78
-12
- 79
-3
-170
-0
-171
-3
-172
-0
-173
-0
-174
-1
-175
-0
-176
-0
-177
-0
-178
-0
-179
-2
-271
-2
-272
-2
-273
-2
-274
-3
-275
-0
-276
-0
-277
-2
-278
-46
-279
-0
-280
-0
-281
-0
-282
-0
-283
-0
-284
-8
-285
-0
-286
-0
-288
-1
-289
-0
-290
-0
-340
-4C
-342
-84
-371
--2
-372
--2
-  0
-DIMSTYLE
-105
-89
-330
-4
-100
-AcDbSymbolTableRecord
-100
-AcDbDimStyleTableRecord
-  2
-EZ_CURVED
- 70
-0
- 40
-1.0
- 41
-0.25
- 42
-0.125
- 43
-3.75
- 44
-0.375
- 45
-0.0
- 46
-0.0
- 47
-0.0
- 48
-0.0
- 49
-2.5
-140
-0.25
-141
-2.5
-142
-0.0
-143
-0.03937007874
-144
-100.0
-145
-0.0
-146
-0.5
-147
-0.1
-148
-0.0
- 69
-0
- 70
-0
- 71
-0
- 72
-0
- 73
-0
- 74
-0
- 75
-0
- 76
-0
- 77
-1
- 78
-12
- 79
-2
- 90
-2
-170
-0
-171
-3
-172
-1
-173
-0
-174
-0
-175
-0
-176
-0
-177
-0
-178
-0
-179
-2
-271
-2
-272
-2
-273
-2
-274
-3
-275
-0
-276
-0
-277
-2
-278
-46
-279
-2
-280
-0
-281
-0
-282
-0
-283
-0
-284
-8
-285
-0
-286
-0
-288
-1
-289
-3
-290
-0
-340
-4C
-371
--2
-372
--2
-  0
-DIMSTYLE
-105
-A1
+A3
 330
 4
 100
@@ -5501,7 +3321,7 @@ FLEXUS
 290
 0
 340
-9C
+9E
 371
 -2
 372
@@ -5603,7 +3423,7 @@ _CLOSEDBLANK
   0
 BLOCK_RECORD
   5
-A2
+A4
 330
 9
 100
@@ -5613,7 +3433,7 @@ AcDbBlockTableRecord
   2
 *Paper_Space
 340
-A5
+A7
  70
 0
 280
@@ -5885,9 +3705,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-A3
+A5
 330
-A2
+A4
 100
 AcDbEntity
   8
@@ -5911,9 +3731,9 @@ AcDbBlockBegin
   0
 ENDBLK
   5
-A4
+A6
 330
-A2
+A4
 100
 AcDbEntity
   8
@@ -5929,9 +3749,9 @@ ENTITIES
   0
 VIEWPORT
   5
-A6
+A8
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6033,9 +3853,9 @@ AcDbViewport
   0
 LWPOLYLINE
   5
-A7
+A9
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6069,9 +3889,9 @@ AcDbPolyline
   0
 TEXT
   5
-A8
+AA
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6103,9 +3923,9 @@ AcDbText
   0
 TEXT
   5
-A9
+AB
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6123,7 +3943,7 @@ AcDbText
  40
 0.06999999999999999
   1
-Flexus™ CP-Series typical details, sheets CP_STD to CP_BW
+Flexus™ CP-Series typical details, sheets CP_STD to CP_OC
   7
 FLX-SANS
  11
@@ -6137,9 +3957,9 @@ AcDbText
   0
 LINE
   5
-AA
+AC
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6165,9 +3985,9 @@ AcDbLine
   0
 MTEXT
   5
-AB
+AD
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6195,19 +4015,19 @@ AcDbMText
   3
 paction shall be performed in accordance with the geotechnical report and applicable project specifications.\P\P\pxi-3,l3;4. Where filtration fabric is specified by the Engineer of Record, material selection shall be compatible with open-graded aggre
   3
-gate systems and appropriate for long-term infiltration performance. Fabric runs up the sides of the aggregate section (No. 8 choker and No. 57 base) and terminates at the underside of the Flexus™ surface. Do not place fabric between the choker and t
+gate systems and appropriate for long-term infiltration performance. Fabric runs up the sides of the aggregate section (No. 8 choker, No. 57 base, and No. 2 subbase where required by the Engineer of Record) and terminates at the underside of the Flex
   3
-he surface.\P\P\pxi-3,l3;5. Aggregate gradation types and layer configurations shown are representative only; alternate gradations or layer assemblies may be used where approved by the Engineer of Record for pedestrian applications.\P\P\pxi-3,l3;6. T
+us™ surface. Do not place fabric between the choker and the surface.\P\P\pxi-3,l3;5. Aggregate gradation types and layer configurations shown are representative only; alternate gradations or layer assemblies may be used where approved by the Engineer
   1
-hese details do not address construction means, methods, sequencing, or temporary works, which remain the responsibility of the installing contractor.
+ of Record for pedestrian applications.\P\P\pxi-3,l3;6. These details do not address construction means, methods, sequencing, or temporary works, which remain the responsibility of the installing contractor.
   7
 FLX-SANS
   0
 MTEXT
   5
-AC
+AE
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6229,31 +4049,25 @@ AcDbMText
  71
 1
   3
-\pxi-3,l3;\pxi-3,l3;7. Surface thickness T is the specified model: CP-150, 1.5 in (38 mm); CP-200, 2.0 in (51 mm); CP-250, 2.5 in (64 mm). 
+\pxi-3,l3;\pxi-3,l3;7. Surface thickness T is the specified model: CP-150, 1.5 in (38 mm); CP-200, 2.0 in (51 mm); CP-250, 2.5 in (64 mm). No area shall be thinner than T. Finished surface: within 3/8 in under a 10 ft straightedge. Surface: Washed gr
   3
-Finished surface: within 3/8 in under a 10 ft straightedge. Surface: Washed granite aggregate and recycled tire rubber granules bonded with a single-component moisture-cure polyurethane binder.\P\P\pxi
+anite aggregate (ASTM D448 size No. 89) and recycled tire rubber granules bonded with a single-component moisture-cure polyurethane binder.\P\P\pxi-3,l3;8. Subgrade shall be stable and well draining, free of organic material and standing water, and c
   3
--3,l3;8. Subgrade shall be stable and well draining, free of organic material and standing water. Remediate
+ompacted as specified by the Engineer of Record. Remediate pumping, soft soils, or high moisture content before installation. Do not install over frozen or saturated subgrade.\P\P\pxi-3,l3;9. Base aggregate shall be clean, washed, angular stone, free
   3
-pumping, soft soils, or high moisture content before installation. Do not install over frozen or saturated subgrade.\P\P\pxi-3,l3;9. Base aggregate shall be clean, washed, angular stone, free of fines and clay, typically ASTM No. 57 or similar gra
+ of fines and clay, typically ASTM No. 57 or similar gradation; crusher run or materials containing fines are not permitted. Minimum recommended base thickness for pedestrian applications is 4 in to 6 in compacted. Compact base and subbase as specifi
   3
-dation; crusher run or materials containing fines are not permitted. Minimum recommended base thickness for pedestrian applications is 4 in to 6 in. Place base and subbase in 4 to 6 in lifts.
-  3
-Relative density testi
-  3
-ng per ASTM D4253/D4254 is optional, where required by the Engineer of Record. Base and subgrade shall be dry when the surface is placed. Optional subbase: ASTM No. 2 stone, 6 in min., where required by the Engineer of Record. Choker course: 1 in nom
-  3
-inal ASTM D448 / AASHTO M43 No. 8 clean, washed, angular stone, placed over the No. 57 base and keyed into it; the choker shall be within 3/8 in under a 10 ft straightedge. Install sequence: place No. 57 base, place No
+ed by the Engineer of Record. Base and subgrade shall be dry when the surface is placed. Optional subbase: ASTM No. 2 stone, 6 in min., where required by the Engineer of Record. Choker course: 1 in nominal ASTM D448 / AASHTO M43 No. 8 clean, washed, 
   1
-. 8 choker and key into base, then place surface.
+angular stone, placed over the compacted No. 57 base and keyed into it; the compacted choker shall be within 3/8 in under a 10 ft straightedge. Install sequence: place and compact No. 57 base, place No. 8 choker and key into base, then place surface.
   7
 FLX-SANS
   0
 MTEXT
   5
-AD
+AF
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6275,21 +4089,21 @@ AcDbMText
  71
 1
   3
-\pxi-3,l3;\pxi-3,l3;10. Recommended surface slope is 1 to 2 percent for positive drainage where required. Where part of an accessible route, design running and cross slopes for an accessible pedestrian route (cross slope 2% max). Final accessibili
+\pxi-3,l3;\pxi-3,l3;10. Accessible pedestrian route: cross slope 2 percent max; compliance by the project designer.\P\P\pxi-3,l3;11. Specify under CSI MasterFormat Section 32 12 43, Porous Flexible Paving; a three-part section is provided by Flexus t
   3
-ty compliance is the responsibility of the project designer.\P\P\pxi-3,l3;11. Specify porous flexible paving; a three-part section is provided by Flexus through specification support. Install per the Flexus™ C
+hrough specification support. Install per the Flexus™ CP-Series Installation Guide. Editable CAD (DXF and DWG) files of these details are available from Flexus.\P\P\pxi-3,l3;12. Flexus™ CP-Series is not designed for vehicular traffic, emergency vehic
   3
-P-Series Installation Guide, including environmental conditions. Editable CAD (DXF) files of these details are available from Flexus.\P\P\pxi-3,l3;12. Flexus™ CP-Series is not designed for vehicular traffic, emergency 
+le loading, or structural pavement applications unless specifically designed by the Engineer of Record. Details are not to scale; do not scale drawings. Dimensions are in inches. Companion details: CP_STD, CP_AG, CP_AGB, CP_TC, CP_TA, CP_CH, CP_TS, C
   1
-vehicle loading, or structural pavement applications unless specifically engineered. Details are not to scale; do not scale drawings. Dimensions are in inches. Companion details: CP_STD, CP_AG, CP_AGB, CP_TC, CP_TA, CP_CH, CP_TS, CP_UD, CP_CJ, CP_BW.
+P_UD, CP_CJ, CP_BW, CP_OC.
   7
 FLX-SANS
   0
 LINE
   5
-AE
+B0
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6315,9 +4129,9 @@ AcDbLine
   0
 TEXT
   5
-AF
+B1
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6349,9 +4163,9 @@ AcDbText
   0
 TEXT
   5
-B0
+B2
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6385,9 +4199,9 @@ AcDbText
   0
 TEXT
   5
-B1
+B3
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6419,9 +4233,9 @@ AcDbText
   0
 MTEXT
   5
-B2
+B4
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6449,9 +4263,9 @@ FLX-SANS
   0
 TEXT
   5
-B3
+B5
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6485,9 +4299,9 @@ AcDbText
   0
 TEXT
   5
-B4
+B6
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6519,9 +4333,9 @@ AcDbText
   0
 MTEXT
   5
-B5
+B7
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6549,9 +4363,9 @@ FLX-SANS
   0
 TEXT
   5
-B6
+B8
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6585,9 +4399,9 @@ AcDbText
   0
 TEXT
   5
-B7
+B9
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6619,9 +4433,9 @@ AcDbText
   0
 MTEXT
   5
-B8
+BA
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6649,9 +4463,9 @@ FLX-SANS
   0
 TEXT
   5
-B9
+BB
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6685,9 +4499,9 @@ AcDbText
   0
 TEXT
   5
-BA
+BC
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6719,9 +4533,9 @@ AcDbText
   0
 MTEXT
   5
-BB
+BD
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6749,9 +4563,9 @@ FLX-SANS
   0
 TEXT
   5
-BC
+BE
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6785,9 +4599,9 @@ AcDbText
   0
 TEXT
   5
-BD
+BF
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6819,9 +4633,9 @@ AcDbText
   0
 MTEXT
   5
-BE
+C0
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6849,9 +4663,9 @@ FLX-SANS
   0
 TEXT
   5
-BF
+C1
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6885,9 +4699,9 @@ AcDbText
   0
 TEXT
   5
-C0
+C2
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6919,9 +4733,9 @@ AcDbText
   0
 MTEXT
   5
-C1
+C3
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6949,9 +4763,9 @@ FLX-SANS
   0
 TEXT
   5
-C2
+C4
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -6985,9 +4799,9 @@ AcDbText
   0
 TEXT
   5
-C3
+C5
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7019,9 +4833,9 @@ AcDbText
   0
 MTEXT
   5
-C4
+C6
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7049,9 +4863,9 @@ FLX-SANS
   0
 TEXT
   5
-C5
+C7
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7085,9 +4899,9 @@ AcDbText
   0
 TEXT
   5
-C6
+C8
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7119,9 +4933,9 @@ AcDbText
   0
 MTEXT
   5
-C7
+C9
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7149,9 +4963,9 @@ FLX-SANS
   0
 TEXT
   5
-C8
+CA
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7185,9 +4999,9 @@ AcDbText
   0
 TEXT
   5
-C9
+CB
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7219,9 +5033,9 @@ AcDbText
   0
 MTEXT
   5
-CA
+CC
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7249,9 +5063,9 @@ FLX-SANS
   0
 TEXT
   5
-CB
+CD
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7285,9 +5099,9 @@ AcDbText
   0
 TEXT
   5
-CC
+CE
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7319,9 +5133,9 @@ AcDbText
   0
 MTEXT
   5
-CD
+CF
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7349,9 +5163,9 @@ FLX-SANS
   0
 TEXT
   5
-CE
+D0
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7385,9 +5199,9 @@ AcDbText
   0
 TEXT
   5
-CF
+D1
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7419,9 +5233,9 @@ AcDbText
   0
 MTEXT
   5
-D0
+D2
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7447,11 +5261,111 @@ Typical Section at Building or Wall Edge (typical)
   7
 FLX-SANS
   0
+TEXT
+  5
+D3
+330
+A4
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-NOTE
+100
+AcDbText
+ 10
+7.319444444444445
+ 20
+1.8888888888888888
+ 30
+0.0
+ 40
+0.06999999999999999
+  1
+12
+  7
+FLX-SANS
+ 72
+2
+ 11
+7.319444444444445
+ 21
+1.8888888888888888
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+D4
+330
+A4
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-NOTE
+100
+AcDbText
+ 10
+7.416666666666667
+ 20
+1.8888888888888888
+ 30
+0.0
+ 40
+0.06999999999999999
+  1
+CP_OC
+  7
+FLX-SANS-M
+ 11
+7.416666666666667
+ 21
+1.8888888888888888
+ 31
+0.0
+100
+AcDbText
+  0
+MTEXT
+  5
+D5
+330
+A4
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-NOTE
+100
+AcDbMText
+ 10
+7.972222222222222
+ 20
+1.9652777777777777
+ 30
+0.0
+ 40
+0.06999999999999999
+ 41
+2.7222222222222223
+ 71
+1
+  1
+Typical Section over Existing Concrete Slab (typical)
+  7
+FLX-SANS
+  0
 LINE
   5
-D1
+D6
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7477,9 +5391,9 @@ AcDbLine
   0
 LINE
   5
-D2
+D7
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7505,9 +5419,9 @@ AcDbLine
   0
 LINE
   5
-D3
+D8
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7533,9 +5447,9 @@ AcDbLine
   0
 LINE
   5
-D4
+D9
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7561,9 +5475,9 @@ AcDbLine
   0
 LINE
   5
-D5
+DA
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7589,9 +5503,9 @@ AcDbLine
   0
 TEXT
   5
-D6
+DB
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7623,9 +5537,9 @@ AcDbText
   0
 MTEXT
   5
-D7
+DC
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7653,9 +5567,9 @@ FLX-SANS
   0
 TEXT
   5
-D8
+DD
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7687,9 +5601,9 @@ AcDbText
   0
 MTEXT
   5
-D9
+DE
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7717,9 +5631,9 @@ FLX-SANS
   0
 MTEXT
   5
-DA
+DF
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7745,47 +5659,11 @@ AcDbMText
   7
 FLX-SANS
   0
-TEXT
-  5
-DB
-330
-A2
-100
-AcDbEntity
- 67
-1
-  8
-G-TTLB
-100
-AcDbText
- 10
-3.3194444444444446
- 20
-1.3611111111111112
- 30
-0.0
- 40
-0.06999999999999999
-  1
-FLEXUS TYPICAL DETAIL
-  7
-FLX-SANS-M
- 72
-1
- 11
-3.3194444444444446
- 21
-1.3611111111111112
- 31
-0.0
-100
-AcDbText
-  0
 MTEXT
   5
-DC
+E0
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7797,7 +5675,37 @@ AcDbMText
  10
 3.3194444444444446
  20
-1.25
+1.4375
+ 30
+0.0
+ 40
+0.06999999999999999
+ 41
+1.6944444444444444
+ 71
+2
+  1
+FLEXUS TYPICAL DETAIL
+  7
+FLX-SANS-M
+  0
+MTEXT
+  5
+E1
+330
+A4
+100
+AcDbEntity
+ 67
+1
+  8
+G-TTLB
+100
+AcDbMText
+ 10
+3.3194444444444446
+ 20
+1.2930555555555554
  30
 0.0
  40
@@ -7813,9 +5721,9 @@ FLX-SANS
   0
 TEXT
   5
-DD
+E2
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7847,9 +5755,9 @@ AcDbText
   0
 TEXT
   5
-DE
+E3
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7867,7 +5775,7 @@ AcDbText
  40
 0.06999999999999999
   1
-SPEC SECTION
+CSI 32 12 43
   7
 FLX-SANS-M
  11
@@ -7881,9 +5789,9 @@ AcDbText
   0
 TEXT
   5
-DF
+E4
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7915,9 +5823,9 @@ AcDbText
   0
 MTEXT
   5
-E0
+E5
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7945,9 +5853,9 @@ FLX-SANS-SB
   0
 MTEXT
   5
-E1
+E6
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -7975,9 +5883,9 @@ FLX-SANS
   0
 TEXT
   5
-E2
+E7
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8009,9 +5917,9 @@ AcDbText
   0
 LINE
   5
-E3
+E8
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8037,9 +5945,9 @@ AcDbLine
   0
 TEXT
   5
-E4
+E9
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8057,7 +5965,7 @@ AcDbText
  40
 0.06999999999999999
   1
-0
+A
   7
 FLX-SANS-M
  72
@@ -8073,9 +5981,9 @@ AcDbText
   0
 TEXT
   5
-E5
+EA
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8109,9 +6017,9 @@ AcDbText
   0
 MTEXT
   5
-E6
+EB
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8133,15 +6041,15 @@ AcDbMText
  71
 1
   1
-Original issue
+Issued with the\PRev A set of typical\Pdetails
   7
 FLX-SANS
   0
 LINE
   5
-E7
+EC
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8155,21 +6063,21 @@ AcDbLine
  10
 6.722222222222222
  20
-1.1055555555555554
+0.8722222222222222
  30
 0.0
  11
 8.944444444444445
  21
-1.1055555555555554
+0.8722222222222222
  31
 0.0
   0
 LINE
   5
-E8
+ED
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8195,9 +6103,9 @@ AcDbLine
   0
 LINE
   5
-E9
+EE
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8223,9 +6131,9 @@ AcDbLine
   0
 LINE
   5
-EA
+EF
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8251,9 +6159,9 @@ AcDbLine
   0
 LINE
   5
-EB
+F0
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8279,9 +6187,9 @@ AcDbLine
   0
 LINE
   5
-EC
+F1
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8307,9 +6215,9 @@ AcDbLine
   0
 TEXT
   5
-ED
+F2
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8341,9 +6249,9 @@ AcDbText
   0
 TEXT
   5
-EE
+F3
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8375,9 +6283,9 @@ AcDbText
   0
 TEXT
   5
-EF
+F4
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8409,9 +6317,9 @@ AcDbText
   0
 TEXT
   5
-F0
+F5
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8429,7 +6337,7 @@ AcDbText
  40
 0.06999999999999999
   1
-1 of 11
+1 of 12
   7
 FLX-SANS
  11
@@ -8443,9 +6351,9 @@ AcDbText
   0
 TEXT
   5
-F1
+F6
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8477,9 +6385,9 @@ AcDbText
   0
 TEXT
   5
-F2
+F7
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8511,9 +6419,9 @@ AcDbText
   0
 TEXT
   5
-F3
+F8
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8545,9 +6453,9 @@ AcDbText
   0
 TEXT
   5
-F4
+F9
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8565,7 +6473,7 @@ AcDbText
  40
 0.06999999999999999
   1
-0
+A
   7
 FLX-SANS
  11
@@ -8579,9 +6487,9 @@ AcDbText
   0
 TEXT
   5
-F5
+FA
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8613,9 +6521,9 @@ AcDbText
   0
 TEXT
   5
-F6
+FB
 330
-A2
+A4
 100
 AcDbEntity
  67
@@ -8704,10 +6612,6 @@ ACAD_TABLESTYLE
 ACAD_VISUALSTYLE
 350
 16
-  3
-EZDXF_META
-350
-2D
   0
 DICTIONARY
   5
@@ -8745,7 +6649,7 @@ Model
   3
 CP_G-001
 350
-A5
+A7
   0
 DICTIONARY
   5
@@ -9593,38 +7497,6 @@ Standard
 273
 9
   0
-DICTIONARY
-  5
-2D
-330
-A
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-CREATED_BY_EZDXF
-350
-2E
-  3
-WRITTEN_BY_EZDXF
-350
-F9
-  0
-DICTIONARYVAR
-  5
-2E
-330
-2D
-100
-DictionaryVariables
-280
-0
-  1
-1.4.5 @ 2026-04-12T14:00:00+00:00
-  0
 VISUALSTYLE
   5
 5A
@@ -16177,7 +14049,7 @@ strokes_ogs.tif
   0
 LAYOUT
   5
-A5
+A7
 330
 D
 100
@@ -16299,21 +14171,9 @@ CP_G-001
  76
 1
 330
-A2
+A4
 331
-A6
-  0
-DICTIONARYVAR
-  5
-F9
-330
-2D
-100
-DictionaryVariables
-280
-0
-  1
-1.4.5 @ 2026-04-12T14:00:00+00:00
+A8
   0
 ENDSEC
   0

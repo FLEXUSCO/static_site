@@ -90,6 +90,14 @@ test("production collection is host-gated and custom form/download events stay o
   assert.equal(analytics.includes("form_submit"), false);
 });
 
+test("dwg and docx downloads are allowlisted file events", function () {
+  assert.deepEqual(track.pdfEvent("/assets/cad/ap/AP_OC.dwg"), { document: "cad_detail", series: "AP" });
+  assert.deepEqual(track.pdfEvent("/assets/cad/cp/CP_STD.dxf"), { document: "cad_detail", series: "CP" });
+  assert.deepEqual(track.pdfEvent("/assets/spec/Flexus_32-12-43_AP-Series.docx"), { document: "ap_spec", series: "AP" });
+  assert.deepEqual(track.pdfEvent("/assets/spec/Flexus_32-12-43_CP-Series.pdf"), { document: "cp_spec", series: "CP" });
+  assert.equal(track.pdfEvent("/assets/spec/Flexus_32-12-43_AP-Series.doc"), null);
+});
+
 test("tracking.js is loaded once, in the head, before any tag", function () {
   const htmlFiles = fs.readdirSync(root).filter(function (name) { return name.endsWith(".html"); });
   assert.equal(htmlFiles.includes("budget-estimator.html"), false);
