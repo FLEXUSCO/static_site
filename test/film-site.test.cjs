@@ -212,10 +212,15 @@ test("specifiers and materials keep their detailed facts", function () {
   assert.match(spec, /<summary>Flexus pavement is an exterior walking surface\.<\/summary>/);
   assert.match(spec, /CSI Division 32, Exterior Improvements\./);
   assert.equal((spec.match(/<summary>Supply only, with install guidance for your contractor, or supplied and installed by Flexus\.<\/summary>/g) || []).length, 2);
-  assert.equal(/install_guide\.pdf|assets\/cad\/|ADA/.test(spec), false);
+  assert.equal(/install_guide\.pdf|ADA/.test(spec), false);
+  assert.equal(/<form[\s>]/.test(spec), false);
+  assert.equal(/data-netlify=/.test(spec), false);
   assert.match(spec, /Install guide provided to the installing contractor\./);
   assert.match(spec, /href="\/assets\/pdfs\/ap\/Flexus_Test_Data_Sheet\.pdf">AP test data sheet<\/a>/);
-  assert.match(spec, /<form name="cad-request" method="POST" data-netlify="true"/);
+  assert.match(spec, /href="\/assets\/cad\/ap\/AP-details-all\.dwg"/);
+  assert.match(spec, /href="\/assets\/cad\/ap\/AP-details-all\.dxf"/);
+  assert.match(spec, /href="\/assets\/cad\/cp\/CP-details-all\.dwg"/);
+  assert.match(spec, /href="\/assets\/cad\/cp\/CP-details-all\.dxf"/);
   [
     "50 lb bags",
     "Black, Forest Green, Green, Teal Green, Espresso, Brown, Cedar, Gold, and Red",
