@@ -250,7 +250,7 @@ test("main pages are indexable and thanks stays noindex", function () {
   pages.forEach(function (name) {
     const html = read(name);
     const robots = (html.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || "";
-    if (name === "thanks.html") assert.equal(robots, "noindex");
+    if (name === "thanks.html" || name === "404.html") assert.equal(robots, "noindex");
     else assert.equal(/noindex/i.test(robots), false, name);
   });
 });

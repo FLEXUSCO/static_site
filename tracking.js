@@ -43,6 +43,29 @@
   var PHONE = /^\+?[0-9][0-9().\-\s]{8,}$/;
   var HASH_OK = /^#[A-Za-z0-9_-]{1,64}$/;
   var ATTR_STORAGE = "flexus_attr_v1";
+  var INTERNAL_KEY = "flexus_internal";
+  var LEAD_STORAGE = "flexus_lead_v1";
+  var INTERNAL_MAX_AGE = 34560000;
+  var LEAD_FORMS = { contact: true, "cad-request": true };
+  var LEAD_TOPICS = {
+    "spec-support": true,
+    sample: true,
+    "materials-quote": true,
+    updates: true,
+    "project-support": true,
+    both: true
+  };
+  var LEAD_PRODUCTS = {
+    AP: true,
+    CP: true,
+    Both: true,
+    "rubber-mulch": true,
+    "colored-granules": true,
+    "rubber-buffings": true
+  };
+  var VIDEO_NAMES = { mary_esther: true };
+  var CAD_FILE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.(dwg|dxf)$/i;
+  var PATH_SAFE = /^\/[A-Za-z0-9._~\/-]{0,119}$/;
 
   function productionHost(hostname) {
     return PRODUCTION_HOSTS[String(hostname || "").toLowerCase()] === true;
@@ -178,6 +201,196 @@
     error_code: { invalid: true }
   };
 
+  function cookieDomain() {
+    if (typeof location === "undefined") return "";
+    var host = String(location.hostname || "").toLowerCase();
+    if (host === "flexusco.com" || host === "www.flexusco.com") return "; Domain=.flexusco.com";
+    return "";
+  }
+
+  function readCookie(name) {
+    if (typeof document === "undefined") return "";
+    var parts = String(document.cookie || "").split(";");
+    for (var i = 0; i < parts.length; i++) {
+      var row = parts[i].replace(/^\s+/, "");
+      if (row.indexOf(name + "=") === 0) return decodeURIComponent(row.slice(name.length + 1));
+    }
+    return "";
+  }
+
+  function writeCookie(name, value, maxAge) {
+    if (typeof document === "undefined") return;
+    var cookie = name + "=" + encodeURIComponent(value) + "; Path=/; Max-Age=" + String(maxAge) + "; SameSite=Lax" + cookieDomain();
+    if (typeof location !== "undefined" && location.protocol === "https:") cookie += "; Secure";
+    document.cookie = cookie;
+  }
+
+  function readStoredFlag() {
+    var local = "";
+    try { local = localStorage.getItem(INTERNAL_KEY) || ""; } catch (_err) { local = ""; }
+    var cookie = readCookie(INTERNAL_KEY);
+    return local === "1" || cookie === "1";
+  }
+
+  function persistInternal(on) {
+    try {
+      if (on) localStorage.setItem(INTERNAL_KEY, "1");
+      else localStorage.removeItem(INTERNAL_KEY);
+    } catch (_err) {}
+    if (on) writeCookie(INTERNAL_KEY, "1", INTERNAL_MAX_AGE);
+    else writeCookie(INTERNAL_KEY, "", 0);
+  }
+
+  function optedOut() {
+    if (typeof localStorage === "undefined" && typeof document === "undefined") return false;
+    var on = readStoredFlag();
+    if (on) persistInternal(true);
+    return on;
+  }
+
+  function internalParam(search) {
+    var raw = String(search || "");
+    if (raw.charAt(0) === "?") raw = raw.slice(1);
+    try {
+      var value = new URLSearchParams(raw).get("internal");
+      if (value === "1" || value === "0") return value;
+    } catch (_err) {}
+    return "";
+  }
+
+  function applyInternalFromUrl(search) {
+    var value = internalParam(search != null ? search : (typeof location !== "undefined" ? location.search : ""));
+    if (value === "1") persistInternal(true);
+    if (value === "0") persistInternal(false);
+    return value;
+  }
+
+  function showInternalNotice(value) {
+    if (!value || typeof document === "undefined") return;
+    function paint() {
+      if (!document.body) return;
+      var wrap = document.querySelector(".toast-wrap");
+      if (!wrap) {
+        wrap = document.createElement("div");
+        wrap.className = "toast-wrap";
+        document.body.appendChild(wrap);
+      }
+      var toast = document.createElement("div");
+      toast.className = "toast toast-success";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      var content = document.createElement("div");
+      content.className = "toast-content";
+      var title = document.createElement("div");
+      title.className = "toast-title";
+      title.textContent = value === "1" ? "Internal opt-out is on" : "Internal opt-out is off";
+      var msg = document.createElement("div");
+      msg.className = "toast-msg";
+      msg.textContent = value === "1"
+        ? "Analytics will not load in this browser."
+        : "Analytics can load in this browser again.";
+      content.appendChild(title);
+      content.appendChild(msg);
+      toast.appendChild(content);
+      wrap.appendChild(toast);
+      setTimeout(function () { toast.classList.add("show"); }, 0);
+      setTimeout(function () {
+        toast.classList.remove("show");
+        setTimeout(function () { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 220);
+      }, 4200);
+    }
+    if (document.body) paint();
+    else document.addEventListener("DOMContentLoaded", paint);
+  }
+
+  function joinLeadProduct(values) {
+    var seen = {};
+    var out = [];
+    (values || []).forEach(function (value) {
+      var token = String(value || "");
+      if (!LEAD_PRODUCTS[token] || seen[token]) return;
+      seen[token] = true;
+      out.push(token);
+    });
+    var joined = out.join(",");
+    if (joined.length <= 100) return joined;
+    var cut = joined.slice(0, 100);
+    var last = cut.lastIndexOf(",");
+    return last > 0 ? cut.slice(0, last) : cut;
+  }
+
+  function leadFromForm(form) {
+    if (!form || !form.getAttribute) return null;
+    var name = form.getAttribute("name") || form.getAttribute("data-flexus-form") || "";
+    if (!LEAD_FORMS[name]) return null;
+    var topic = "";
+    var products = [];
+    if (name === "contact") {
+      var topicEl = form.querySelector ? form.querySelector("#topic") : null;
+      topic = topicEl ? String(topicEl.value || "") : "";
+      if (topic === "materials-quote") {
+        var boxes = form.querySelectorAll ? form.querySelectorAll('input[name="Product"]:checked') : [];
+        for (var i = 0; i < boxes.length; i++) {
+          if (!boxes[i].disabled) products.push(boxes[i].value);
+        }
+      } else {
+        var series = form.querySelector ? form.querySelector('select[name="Series"]:not([disabled])') : null;
+        if (series && series.value) products.push(series.value);
+      }
+    } else {
+      var files = form.querySelector ? form.querySelector("#cad-files") : null;
+      var cadSeries = form.querySelector ? form.querySelector("#cad-series") : null;
+      topic = files ? String(files.value || "") : "";
+      if (cadSeries && cadSeries.value) products.push(cadSeries.value);
+    }
+    return sanitize("generate_lead", {
+      lead_form: name,
+      lead_topic: topic,
+      lead_product: joinLeadProduct(products)
+    });
+  }
+
+  function stashLead(payload) {
+    if (!payload || typeof sessionStorage === "undefined") return false;
+    try {
+      sessionStorage.setItem(LEAD_STORAGE, JSON.stringify(payload));
+      return true;
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function consumeLead() {
+    if (typeof sessionStorage === "undefined") return null;
+    var raw = "";
+    try { raw = sessionStorage.getItem(LEAD_STORAGE) || ""; } catch (_err) { raw = ""; }
+    try { sessionStorage.removeItem(LEAD_STORAGE); } catch (_err2) {}
+    if (!raw) return null;
+    try { return sanitize("generate_lead", JSON.parse(raw)); } catch (_err3) { return null; }
+  }
+
+  function cadEvent(href) {
+    var path = String(href || "").split("?")[0].split("#")[0];
+    var file = path.split("/").pop() || "";
+    if (!CAD_FILE.test(file)) return null;
+    var series = "";
+    if (/\/cad\/cp\//i.test(path) || /^CP[_-]/i.test(file)) series = "CP";
+    else if (/\/cad\/ap\//i.test(path) || /^AP[_-]/i.test(file)) series = "AP";
+    if (!series) return null;
+    return sanitize("cad_download", { cad_file: file, cad_series: series });
+  }
+
+  function missingPath(pathname) {
+    var path = String(pathname || "/");
+    try { path = decodeURIComponent(path); } catch (_err) {}
+    path = path.split("?")[0].split("#")[0];
+    if (path.charAt(0) !== "/") path = "/" + path;
+    path = path.replace(/[^A-Za-z0-9._~\/-]/g, "").slice(0, 120);
+    if (!path) path = "/";
+    if (!PATH_SAFE.test(path)) return "/";
+    return path;
+  }
+
   function topicEnum(value) { return TOPIC[value] || ""; }
 
   function intentForLabel(label) { return LABEL_INTENT[label] || ""; }
@@ -191,9 +404,35 @@
   }
 
   function sanitize(name, params) {
+    var src = params || {};
+    if (name === "generate_lead") {
+      if (!LEAD_FORMS[src.lead_form]) return null;
+      if (src.lead_topic && !LEAD_TOPICS[src.lead_topic]) return null;
+      if (/https?:|@/i.test(String(src.lead_topic || "") + String(src.lead_product || ""))) return null;
+      var product = joinLeadProduct(String(src.lead_product || "").split(","));
+      if (src.lead_product && product !== String(src.lead_product)) return null;
+      return {
+        lead_form: src.lead_form,
+        lead_topic: src.lead_topic || "",
+        lead_product: product
+      };
+    }
+    if (name === "cad_download") {
+      if (!CAD_FILE.test(String(src.cad_file || ""))) return null;
+      if (src.cad_series !== "AP" && src.cad_series !== "CP") return null;
+      return { cad_file: src.cad_file, cad_series: src.cad_series };
+    }
+    if (name === "estimator_use") return {};
+    if (name === "project_video_play" || name === "project_video_complete") {
+      if (!VIDEO_NAMES[src.video_name]) return null;
+      return { video_name: src.video_name };
+    }
+    if (name === "page_not_found") {
+      var path = missingPath(src.missing_path);
+      return { missing_path: path };
+    }
     var required = REQUIRED[name];
     if (!required) return null;
-    var src = params || {};
     var out = {};
     for (var i = 0; i < required.length; i++) {
       if (!valueOk(required[i], src[required[i]], name)) return null;
@@ -304,6 +543,7 @@
   function bootProductionTag() {
     if (typeof document === "undefined" || typeof location === "undefined") return;
     if (!productionHost(location.hostname)) return;
+    if (optedOut()) return;
     if (window.__FLEXUS_GTAG_BOOTED__) return;
     window.__FLEXUS_GTAG_BOOTED__ = true;
     var script = document.createElement("script");
@@ -320,6 +560,7 @@
   function bootClarity() {
     if (typeof document === "undefined" || typeof location === "undefined") return;
     if (!productionHost(location.hostname)) return;
+    if (optedOut()) return;
     if (window.__FLEXUS_CLARITY_BOOTED__) return;
     window.__FLEXUS_CLARITY_BOOTED__ = true;
     (function (c, l, a, r, i, t, y) {
@@ -333,11 +574,15 @@
   }
 
   function boot() {
+    var visit = applyInternalFromUrl();
     installHistoryGuard();
     rememberAttribution();
     cleanCurrentEntry();
-    bootProductionTag();
-    bootClarity();
+    if (!optedOut()) {
+      bootProductionTag();
+      bootClarity();
+    }
+    if (visit) showInternalNotice(visit);
   }
 
   var api = {
@@ -359,6 +604,16 @@
     materialEvent: materialEvent,
     gaConfig: gaConfig,
     installHistoryGuard: installHistoryGuard,
+    optedOut: optedOut,
+    applyInternalFromUrl: applyInternalFromUrl,
+    leadFromForm: leadFromForm,
+    stashLead: stashLead,
+    consumeLead: consumeLead,
+    cadEvent: cadEvent,
+    missingPath: missingPath,
+    joinLeadProduct: joinLeadProduct,
+    LEAD_STORAGE: LEAD_STORAGE,
+    INTERNAL_KEY: INTERNAL_KEY,
     boot: boot
   };
   root.FlexusTrack = api;

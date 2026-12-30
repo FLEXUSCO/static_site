@@ -51,8 +51,8 @@ function startServer() {
       if (candidate.startsWith(root) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) file = candidate;
     }
     if (!file || !fs.existsSync(file)) {
-      res.writeHead(404);
-      res.end("missing");
+      res.writeHead(404, { "content-type": "text/html; charset=utf-8" });
+      res.end(fs.readFileSync(path.join(root, "404.html")));
       return;
     }
     const ext = path.extname(file);
@@ -125,6 +125,12 @@ async function open(client, urlPath) {
   const loaded = client.wait("Page.loadEventFired");
   await client.send("Page.navigate", { url: "http://127.0.0.1:" + port + urlPath });
   await loaded;
+  for (let i = 0; i < 20; i++) {
+    const ready = await evalJson(client, `document.readyState === "complete" && !!document.body`);
+    if (ready) return;
+    await evalJson(client, "new Promise(function (r) { setTimeout(r, 50); })");
+  }
+  throw new Error("page did not finish loading " + urlPath);
 }
 
 async function main() {
@@ -263,9 +269,11 @@ async function main() {
   }
   const thanks = await evalJson(client, `({
     leads: (window.dataLayer || []).filter(function (row) { return row && row[1] === "generate_lead"; }).length,
+    stash: sessionStorage.getItem("flexus_lead_v1"),
     text: document.body.innerText.includes("We have your note.")
   })`);
-  if (thanks.leads !== 0 || !thanks.text) throw new Error("thanks page changed or recorded a lead");
+  if (thanks.stash || !thanks.text) throw new Error("thanks page changed or left a lead stash");
+  if (thanks.leads !== 0) throw new Error("local host recorded a lead without a mock tag");
   if (leaked.length) throw new Error("analytics host responded " + leaked[0]);
   const synthetic = await syntheticPayloads(server);
   console.log(JSON.stringify({
@@ -420,6 +428,7 @@ async function syntheticPayloads(server) {
     submitted,
     new Promise(function (_resolve, reject) { setTimeout(function () { reject(new Error("form submit did not navigate")); }, 5000); })
   ]);
+  await evalJson(client, "new Promise(function (r) { setTimeout(r, 250); })");
   const names = collects.map(function (url) { return new URL(url).searchParams.get("en"); });
   const pageHit = collects.map(function (url) { return new URL(url); }).find(function (url) { return url.searchParams.get("en") === "page_view"; });
   const download = collects.map(function (url) { return new URL(url); }).find(function (url) { return url.searchParams.get("en") === "file_download"; });
@@ -441,7 +450,8 @@ async function syntheticPayloads(server) {
   if (!download || download.searchParams.get("ep.link_url").includes("?") || !download.searchParams.get("ep.link_url").endsWith("/assets/pdfs/ap/ap-details.pdf")) {
     throw new Error("download link_url was not the clean file " + (download && download.searchParams.get("ep.link_url")));
   }
-  if (names.includes("form_start") || names.includes("generate_lead")) throw new Error("custom lead or form event was collected " + names.join(","));
+  if (names.includes("form_start")) throw new Error("custom form event was collected " + names.join(","));
+  if (!names.includes("generate_lead")) throw new Error("thanks page did not record generate_lead " + names.join(","));
   const dirtyOutbound = outbound.find(function (url) { return (url.searchParams.get("ep.link_url") || "").includes("person@example.com"); });
   client.close();
   chrome.kill();
