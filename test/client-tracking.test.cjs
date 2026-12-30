@@ -85,7 +85,8 @@ test("production collection is host-gated and custom form/download events stay o
   const analytics = fs.readFileSync(path.join(root, "analytics.js"), "utf8");
   assert.match(analytics, /forms:\s*false/);
   assert.match(analytics, /downloads:\s*false/);
-  assert.equal(analytics.includes("generate_lead"), false);
+  assert.equal(analytics.includes("generate_lead"), true);
+  assert.equal(analytics.includes("cad_download"), true);
   assert.equal(analytics.includes("nav_cta_click"), false);
   assert.equal(analytics.includes("form_submit"), false);
 });

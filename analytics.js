@@ -14,13 +14,35 @@
 
   var OWNER = { forms: false, downloads: false };
   var enabled = track.enabledEvents(OWNER);
+  var seen = {};
+
+  function optedOut() {
+    return !!(track.optedOut && track.optedOut());
+  }
+
+  function clarityCall() {
+    try {
+      if (typeof clarity !== "function") return;
+      clarity.apply(null, arguments);
+    } catch (_err) {}
+  }
 
   function emit(name, params) {
-    if (typeof gtag !== "function") return;
-    if (enabled.indexOf(name) === -1) return;
+    if (optedOut()) return;
     var safe = track.sanitize ? track.sanitize(name, params) : params;
     if (!safe) return;
-    gtag("event", name, safe);
+    if (typeof gtag === "function") gtag("event", name, safe);
+    clarityCall("event", name);
+    if (name === "generate_lead") {
+      if (safe.lead_topic) clarityCall("set", "lead_topic", safe.lead_topic);
+      if (safe.lead_product) clarityCall("set", "lead_product", safe.lead_product);
+      clarityCall("upgrade", "generate_lead");
+    }
+  }
+
+  function emitLegacy(name, params) {
+    if (enabled.indexOf(name) === -1) return;
+    emit(name, params);
   }
 
   function topicEnum(form) {
@@ -28,43 +50,104 @@
     return track.topicEnum ? track.topicEnum(select ? select.value : "") : "";
   }
 
-  if (enabled.indexOf("contact_click") !== -1 || enabled.indexOf("cta_click") !== -1 || enabled.indexOf("file_download") !== -1) {
-    document.addEventListener("click", function (event) {
-      if (!event.isTrusted) return;
-      var el = event.target && event.target.nodeType === 1 ? event.target : (event.target && event.target.parentElement);
-      if (!el || !el.closest) return;
-      var link = el.closest("a[href]");
-      if (!link) return;
-      var href = link.getAttribute("href") || "";
-      if (href.indexOf("tel:") === 0 || href.indexOf("mailto:") === 0) {
-        emit("contact_click", {
-          method: href.indexOf("tel:") === 0 ? "phone" : "email",
-          placement: track.anchorPlacement(link)
-        });
-        return;
-      }
-      var label = link.getAttribute("data-cta-label") || "";
-      var intent = track.ctaIntent(href);
-      if (!intent && track.intentForLabel) intent = track.intentForLabel(label);
-      var placement = track.ctaPlacement(link);
-      if (intent && placement) {
-        var params = { intent: intent, placement: placement };
-        if (label) params.cta_label = label;
-        emit("cta_click", params);
-      }
-      if (enabled.indexOf("file_download") !== -1 && track.pdfEvent) {
-        var pdf = track.pdfEvent(href);
-        if (pdf) emit("file_download", pdf);
-      }
-    }, true);
+  function once(key) {
+    if (seen[key]) return false;
+    seen[key] = true;
+    return true;
   }
+
+  document.addEventListener("click", function (event) {
+    if (!event.isTrusted) return;
+    var el = event.target && event.target.nodeType === 1 ? event.target : (event.target && event.target.parentElement);
+    if (!el || !el.closest) return;
+    var link = el.closest("a[href]");
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("tel:") === 0 || href.indexOf("mailto:") === 0) {
+      emitLegacy("contact_click", {
+        method: href.indexOf("tel:") === 0 ? "phone" : "email",
+        placement: track.anchorPlacement(link)
+      });
+      return;
+    }
+    var label = link.getAttribute("data-cta-label") || "";
+    var intent = track.ctaIntent(href);
+    if (!intent && track.intentForLabel) intent = track.intentForLabel(label);
+    var placement = track.ctaPlacement(link);
+    if (intent && placement) {
+      var params = { intent: intent, placement: placement };
+      if (label) params.cta_label = label;
+      emitLegacy("cta_click", params);
+    }
+    if (enabled.indexOf("file_download") !== -1 && track.pdfEvent) {
+      var pdf = track.pdfEvent(href);
+      if (pdf) emitLegacy("file_download", pdf);
+    }
+    if (track.cadEvent) {
+      var cad = track.cadEvent(href);
+      if (cad) emit("cad_download", cad);
+    }
+  }, true);
 
   if (enabled.indexOf("material_select") !== -1 && track.materialEvent) {
     document.addEventListener("change", function (event) {
       var params = track.materialEvent(event.target, event.isTrusted);
-      if (params) emit("material_select", params);
+      if (params) emitLegacy("material_select", params);
     }, true);
   }
+
+  document.addEventListener("submit", function (event) {
+    if (!event.isTrusted) return;
+    var form = event.target;
+    if (!form || !form.matches || !form.matches(track.FORM_SELECTOR)) return;
+    if (typeof form.checkValidity === "function" && !form.checkValidity()) return;
+    var payload = track.leadFromForm ? track.leadFromForm(form) : null;
+    if (payload && track.stashLead) track.stashLead(payload);
+  }, true);
+
+  function consumeThanksLead() {
+    var path = (location.pathname || "/").replace(/\.html$/, "").replace(/\/+$/, "") || "/";
+    if (path !== "/thanks") return;
+    var payload = track.consumeLead ? track.consumeLead() : null;
+    if (payload) emit("generate_lead", payload);
+  }
+
+  function bindEstimator() {
+    var box = document.getElementById("budget-estimate");
+    if (!box) return;
+    function onUse(event) {
+      if (event && event.isTrusted === false) return;
+      if (!once("estimator_use")) return;
+      emit("estimator_use", {});
+    }
+    ["pointerdown", "keydown", "input", "change"].forEach(function (type) {
+      box.addEventListener(type, onUse, true);
+    });
+  }
+
+  function bindProjectVideo() {
+    var video = document.getElementById("azalea-film");
+    if (!video) return;
+    video.addEventListener("play", function () {
+      if (!once("project_video_play")) return;
+      emit("project_video_play", { video_name: "mary_esther" });
+    });
+    video.addEventListener("ended", function () {
+      if (!once("project_video_complete")) return;
+      emit("project_video_complete", { video_name: "mary_esther" });
+    });
+  }
+
+  function emitNotFound() {
+    if (!document.body || document.body.getAttribute("data-flexus-page") !== "not-found") return;
+    if (!once("page_not_found")) return;
+    emit("page_not_found", { missing_path: track.missingPath ? track.missingPath(location.pathname) : location.pathname });
+  }
+
+  consumeThanksLead();
+  bindEstimator();
+  bindProjectVideo();
+  emitNotFound();
 
   if (enabled.indexOf("form_start") !== -1) {
     var started = false;
@@ -73,7 +156,7 @@
       var form = event.target && event.target.form;
       if (!form || !form.matches || !form.matches(track.FORM_SELECTOR)) return;
       started = true;
-      emit("form_start", { form_id: "contact" });
+      emitLegacy("form_start", { form_id: "contact" });
     }, true);
     document.addEventListener("submit", function (event) {
       if (!event.isTrusted) return;
@@ -82,10 +165,10 @@
       var topic = topicEnum(form);
       if (!topic) return;
       if (event.defaultPrevented) {
-        emit("form_error", { form_id: "contact", topic: topic, error_code: "invalid" });
+        emitLegacy("form_error", { form_id: "contact", topic: topic, error_code: "invalid" });
         return;
       }
-      emit("form_attempt", { form_id: "contact", topic: topic });
+      emitLegacy("form_attempt", { form_id: "contact", topic: topic });
     }, false);
   }
 })();
